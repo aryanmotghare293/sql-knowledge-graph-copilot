@@ -1,0 +1,123 @@
+﻿employee_id,business_id,employee_name,email,phone,designation
+1,1,Sneha Kadam,employee1@example.com,+918963764597,Beautician
+2,1,Simran Deshmukh,employee2@example.com,+917040009587,Therapist
+3,1,Aditi Mehta,employee3@example.com,+917429416213,Senior Stylist
+4,1,Isha Joshi,employee4@example.com,+919172758220,Beautician
+5,1,Sai Jadhav,employee5@example.com,+917295456419,Stylist
+6,2,Kabir Kulkarni,employee6@example.com,+918881988384,Nail Technician
+7,2,Kavya Kadam,employee7@example.com,+919627135980,Branch Manager
+8,2,Ananya Sharma,employee8@example.com,+919868450609,Nail Technician
+9,2,Kabir Verma,employee9@example.com,+917576775951,Beautician
+10,3,Divya Verma,employee10@example.com,+919376077463,Stylist
+11,3,Ishaan Kadam,employee11@example.com,+919597724331,Stylist
+12,3,Kavya Mishra,employee12@example.com,+917874443787,Branch Manager
+13,4,Nisha Pawar,employee13@example.com,+919170715377,Therapist
+14,4,Ishaan Patil,employee14@example.com,+917396418889,Branch Manager
+15,4,Siddharth Pawar,employee15@example.com,+917189351213,Senior Stylist
+16,4,Rohan Gupta,employee16@example.com,+919736381108,Beautician
+17,4,Reyansh Khan,employee17@example.com,+919369449369,Branch Manager
+18,5,Isha Sharma,employee18@example.com,+917480494664,Senior Stylist
+19,5,Divya Gupta,employee19@example.com,+919343292475,Senior Stylist
+20,5,Sana Jadhav,employee20@example.com,+919501859536,Nail Technician
+21,5,Sai Singh,employee21@example.com,+917547374338,Senior Stylist
+22,6,Rahul Patil,employee22@example.com,+918536778950,Stylist
+23,6,Pooja Shinde,employee23@example.com,+919864457210,Senior Stylist
+24,6,Rahul Bansal,employee24@example.com,+918745377599,Nail Technician
+25,6,Riya Gupta,employee25@example.com,+918016779084,Stylist
+26,7,Divya Singh,employee26@example.com,+917106456634,Stylist
+27,7,Riya Mishra,employee27@example.com,+918768294570,Branch Manager
+28,7,Nisha Shinde,employee28@example.com,+918145921803,Stylist
+29,8,Arjun Rao,employee29@example.com,+917166320906,Therapist
+30,8,Krishna Joshi,employee30@example.com,+918976987348,Beautician
+31,8,Kabir Shinde,employee31@example.com,+917957449367,Senior Stylist
+32,8,Pooja Joshi,employee32@example.com,+918711398352,Beautician
+33,8,Ishaan Deshmukh,employee33@example.com,+918198832728,Beautician
+34,9,Ananya Rao,employee34@example.com,+919918508077,Nail Technician
+35,9,Rohan Sharma,employee35@example.com,+917495389030,Beautician
+36,9,Reyansh Mehta,employee36@example.com,+918140169349,Senior Stylist
+37,9,Arjun Naik,employee37@example.com,+918866437132,Beautician
+38,9,Riya Mishra,employee38@example.com,+918874297457,Nail Technician
+39,10,Arjun Rao,employee39@example.com,+919476426797,Stylist
+40,10,Ishaan Patil,employee40@example.com,+918872852789,Senior Stylist
+41,10,Ananya Bansal,employee41@example.com,+919950028965,Branch Manager
+42,10,Riya Joshi,employee42@example.com,+918564319318,Therapist
+43,10,Aditya Mishra,employee43@example.com,+919676432103,Beautician
+44,11,Nisha Verma,employee44@example.com,+918289874320,Nail Technician
+45,11,Kabir Singh,employee45@example.com,+918400944900,Therapist
+46,11,Kavya Kadam,employee46@example.com,+919381183483,Stylist
+47,11,Ayaan Singh,employee47@example.com,+919855850145,Therapist
+48,11,Pooja Kulkarni,employee48@example.com,+919643616431,Nail Technician
+49,12,Amit Bansal,employee49@example.com,+917001743499,Beautician
+50,12,Kabir Joshi,employee50@example.com,+918846355528,Nail Technician
+51,12,Aditi Mishra,employee51@example.com,+918997109065,Therapist
+52,12,Kunal Joshi,employee52@example.com,+919195475598,Therapist
+53,13,Reyansh Deshmukh,employee53@example.com,+918218853328,Nail Technician
+54,13,Pooja Naik,employee54@example.com,+918439622619,Senior Stylist
+55,13,Sana Shinde,employee55@example.com,+919889635392,Beautician
+56,13,Krishna Joshi,employee56@example.com,+917632880459,Senior Stylist
+57,13,Vivaan Shinde,employee57@example.com,+919040695043,Nail Technician
+58,14,Kunal Singh,employee58@example.com,+919704821724,Nail Technician
+59,14,Ayaan Rao,employee59@example.com,+919123333781,Therapist
+60,14,Krishna Gupta,employee60@example.com,+919817747689,Branch Manager
+61,15,Divya Verma,employee61@example.com,+918825989011,Stylist
+62,15,Reyansh Chavan,employee62@example.com,+918995226582,Senior Stylist
+63,15,Isha Shinde,employee63@example.com,+917521231222,Therapist
+64,16,Tanvi Khan,employee64@example.com,+919867224513,Nail Technician
+65,16,Isha Naik,employee65@example.com,+918362784338,Therapist
+66,16,Aditi Chavan,employee66@example.com,+918832837596,Nail Technician
+67,17,Divya Kulkarni,employee67@example.com,+919038711176,Therapist
+68,17,Ishaan Shinde,employee68@example.com,+919738735023,Beautician
+69,17,Meera Chavan,employee69@example.com,+919081328344,Branch Manager
+70,17,Krishna Pawar,employee70@example.com,+918889238423,Senior Stylist
+71,18,Kabir Shinde,employee71@example.com,+918167007513,Beautician
+72,18,Rohan Bansal,employee72@example.com,+917346078411,Stylist
+73,18,Sai Shinde,employee73@example.com,+918645124051,Branch Manager
+74,18,Sai Joshi,employee74@example.com,+917275860817,Therapist
+75,18,Siddharth Mishra,employee75@example.com,+919330497115,Therapist
+76,19,Vivaan Joshi,employee76@example.com,+918804502687,Therapist
+77,19,Divya Mehta,employee77@example.com,+919987248494,Senior Stylist
+78,19,Nisha Mehta,employee78@example.com,+918633724084,Therapist
+79,19,Aarav Jadhav,employee79@example.com,+918282531582,Therapist
+80,20,Isha Bansal,employee80@example.com,+919590950133,Stylist
+81,20,Neha Shinde,employee81@example.com,+918172248246,Therapist
+82,20,Neha Sharma,employee82@example.com,+918670128972,Beautician
+83,20,Pooja Rao,employee83@example.com,+917708861714,Therapist
+84,21,Aditi Bansal,employee84@example.com,+917115820025,Therapist
+85,21,Priya Mehta,employee85@example.com,+919847562279,Senior Stylist
+86,21,Aditya Singh,employee86@example.com,+917582824840,Therapist
+87,22,Vivaan Pawar,employee87@example.com,+918628238707,Beautician
+88,22,Ayaan Khan,employee88@example.com,+918403792057,Beautician
+89,22,Meera Rao,employee89@example.com,+918195103064,Therapist
+90,23,Sana Deshmukh,employee90@example.com,+919019952485,Senior Stylist
+91,23,Riya Bansal,employee91@example.com,+917223705953,Beautician
+92,23,Krishna Deshmukh,employee92@example.com,+919799264931,Senior Stylist
+93,23,Meera Sharma,employee93@example.com,+918062073697,Stylist
+94,24,Aditi Gupta,employee94@example.com,+918024542722,Stylist
+95,24,Neha Verma,employee95@example.com,+919422230882,Stylist
+96,24,Kunal Pawar,employee96@example.com,+918584392711,Stylist
+97,25,Aditi Verma,employee97@example.com,+917703368777,Beautician
+98,25,Arjun Mehta,employee98@example.com,+917110287971,Beautician
+99,25,Priya Rao,employee99@example.com,+918703617827,Branch Manager
+100,25,Ayaan Deshmukh,employee100@example.com,+919543040948,Branch Manager
+101,25,Sana Shinde,employee101@example.com,+917437662764,Branch Manager
+102,26,Nisha Naik,employee102@example.com,+917519927529,Nail Technician
+103,26,Tanvi Patil,employee103@example.com,+918491228808,Nail Technician
+104,26,Siddharth Jadhav,employee104@example.com,+917296166921,Nail Technician
+105,26,Sneha Mishra,employee105@example.com,+917054340558,Therapist
+106,27,Arjun Singh,employee106@example.com,+918555585773,Branch Manager
+107,27,Divya Khan,employee107@example.com,+917657091982,Therapist
+108,27,Reyansh Chavan,employee108@example.com,+919793693337,Beautician
+109,27,Aditi Bansal,employee109@example.com,+919076605983,Therapist
+110,28,Sana Mehta,employee110@example.com,+918152750071,Beautician
+111,28,Nisha Shinde,employee111@example.com,+917372214308,Beautician
+112,28,Divya Khan,employee112@example.com,+918047385483,Therapist
+113,28,Priya Naik,employee113@example.com,+919869847630,Therapist
+114,29,Aarav More,employee114@example.com,+918395925222,Stylist
+115,29,Neha Joshi,employee115@example.com,+918523961606,Beautician
+116,29,Rohan Pawar,employee116@example.com,+919560466250,Branch Manager
+117,29,Divya Pawar,employee117@example.com,+919387104291,Senior Stylist
+118,30,Ayaan Deshmukh,employee118@example.com,+918036616336,Branch Manager
+119,30,Siddharth More,employee119@example.com,+919384463652,Stylist
+120,30,Kavya More,employee120@example.com,+919774131811,Branch Manager
+121,30,Neha Khan,employee121@example.com,+917074059253,Senior Stylist
+122,30,Kabir Shinde,employee122@example.com,+918736889606,Branch Manager

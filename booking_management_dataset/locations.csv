@@ -1,0 +1,41 @@
+﻿location_id,business_id,city,state,address,postal_code
+1,1,Nagpur,Maharashtra,"240 Park Street, Nagpur",440074
+2,2,Pune,Maharashtra,"122 Market Road, Pune",411061
+3,3,Mumbai,Maharashtra,"207 Station Road, Mumbai",400025
+4,3,Nashik,Maharashtra,"25 Main Road, Nashik",422085
+5,4,Nashik,Maharashtra,"111 Central Avenue, Nashik",422055
+6,5,Aurangabad,Maharashtra,"106 Station Road, Aurangabad",431094
+7,6,Indore,Madhya Pradesh,"14 Main Road, Indore",452008
+8,6,Bhopal,Madhya Pradesh,"104 Central Avenue, Bhopal",462014
+9,7,Bhopal,Madhya Pradesh,"64 Market Road, Bhopal",462025
+10,8,Hyderabad,Telangana,"138 Station Road, Hyderabad",500018
+11,9,Bengaluru,Karnataka,"109 Market Road, Bengaluru",560036
+12,9,Ahmedabad,Gujarat,"119 Market Road, Ahmedabad",380010
+13,10,Ahmedabad,Gujarat,"114 Park Street, Ahmedabad",380013
+14,11,Nagpur,Maharashtra,"13 Park Street, Nagpur",440002
+15,12,Pune,Maharashtra,"249 Main Road, Pune",411097
+16,12,Mumbai,Maharashtra,"218 Market Road, Mumbai",400022
+17,13,Mumbai,Maharashtra,"105 Station Road, Mumbai",400062
+18,14,Nashik,Maharashtra,"55 Station Road, Nashik",422008
+19,15,Aurangabad,Maharashtra,"43 Station Road, Aurangabad",431001
+20,15,Indore,Madhya Pradesh,"100 Central Avenue, Indore",452059
+21,16,Indore,Madhya Pradesh,"74 Station Road, Indore",452090
+22,17,Bhopal,Madhya Pradesh,"246 Park Street, Bhopal",462085
+23,18,Hyderabad,Telangana,"184 Station Road, Hyderabad",500020
+24,18,Bengaluru,Karnataka,"49 Central Avenue, Bengaluru",560028
+25,19,Bengaluru,Karnataka,"248 Main Road, Bengaluru",560075
+26,20,Ahmedabad,Gujarat,"189 Park Street, Ahmedabad",380008
+27,21,Nagpur,Maharashtra,"192 Central Avenue, Nagpur",440008
+28,21,Pune,Maharashtra,"13 Park Street, Pune",411062
+29,22,Pune,Maharashtra,"129 Park Street, Pune",411021
+30,23,Mumbai,Maharashtra,"15 Park Street, Mumbai",400011
+31,24,Nashik,Maharashtra,"218 Market Road, Nashik",422009
+32,24,Aurangabad,Maharashtra,"153 Main Road, Aurangabad",431087
+33,25,Aurangabad,Maharashtra,"221 Market Road, Aurangabad",431052
+34,26,Indore,Madhya Pradesh,"31 Park Street, Indore",452032
+35,27,Bhopal,Madhya Pradesh,"149 Park Street, Bhopal",462006
+36,27,Hyderabad,Telangana,"159 Main Road, Hyderabad",500054
+37,28,Hyderabad,Telangana,"169 Park Street, Hyderabad",500073
+38,29,Bengaluru,Karnataka,"134 Central Avenue, Bengaluru",560034
+39,30,Ahmedabad,Gujarat,"53 Central Avenue, Ahmedabad",380031
+40,30,Nagpur,Maharashtra,"68 Station Road, Nagpur",440017

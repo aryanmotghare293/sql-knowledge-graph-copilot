@@ -1,0 +1,106 @@
+﻿service_id,business_id,service_name,description,price,duration_minutes
+1,1,Haircut and Beard,Haircut and Beard service offered by Blush Beauty Lounge Nagpur.,500.00,45
+2,1,Head Massage,Head Massage service offered by Blush Beauty Lounge Nagpur.,300.00,20
+3,1,Beard Trim,Beard Trim service offered by Blush Beauty Lounge Nagpur.,280.00,20
+4,2,Acne Treatment,Acne Treatment service offered by Glow Nail Bar Pune.,2000.00,60
+5,2,Skin Consultation,Skin Consultation service offered by Glow Nail Bar Pune.,500.00,30
+6,2,Cleanup,Cleanup service offered by Glow Nail Bar Pune.,700.00,40
+7,2,Facial,Facial service offered by Glow Nail Bar Pune.,1400.00,60
+8,3,Body Polish,Body Polish service offered by Elite Grooming Studio Mumbai.,1800.00,60
+9,3,Swedish Massage,Swedish Massage service offered by Elite Grooming Studio Mumbai.,2200.00,60
+10,3,Aromatherapy,Aromatherapy service offered by Elite Grooming Studio Mumbai.,2600.00,60
+11,4,Gel Nail Art,Gel Nail Art service offered by Royal Skin Clinic Nashik.,1500.00,75
+12,4,Manicure,Manicure service offered by Royal Skin Clinic Nashik.,700.00,45
+13,4,Nail Extension,Nail Extension service offered by Royal Skin Clinic Nashik.,2200.00,90
+14,4,Pedicure,Pedicure service offered by Royal Skin Clinic Nashik.,900.00,60
+15,5,Keratin Treatment,Keratin Treatment service offered by Royal Salon Aurangabad.,4400.00,180
+16,5,Hair Spa,Hair Spa service offered by Royal Salon Aurangabad.,1100.00,60
+17,5,Blow Dry,Blow Dry service offered by Royal Salon Aurangabad.,600.00,45
+18,6,Blow Dry,Blow Dry service offered by Royal Nail Bar Indore.,600.00,45
+19,6,Haircut,Haircut service offered by Royal Nail Bar Indore.,450.00,30
+20,6,Keratin Treatment,Keratin Treatment service offered by Royal Nail Bar Indore.,4600.00,180
+21,7,Haircut and Beard,Haircut and Beard service offered by Aura Skin Clinic Bhopal.,500.00,45
+22,7,Classic Haircut,Classic Haircut service offered by Aura Skin Clinic Bhopal.,150.00,30
+23,7,Head Massage,Head Massage service offered by Aura Skin Clinic Bhopal.,200.00,20
+24,7,Beard Trim,Beard Trim service offered by Aura Skin Clinic Bhopal.,280.00,20
+25,8,Swedish Massage,Swedish Massage service offered by Royal Skin Clinic Hyderabad.,2200.00,60
+26,8,Body Polish,Body Polish service offered by Royal Skin Clinic Hyderabad.,1800.00,60
+27,8,Aromatherapy,Aromatherapy service offered by Royal Skin Clinic Hyderabad.,2400.00,60
+28,8,Deep Tissue Massage,Deep Tissue Massage service offered by Royal Skin Clinic Hyderabad.,2800.00,75
+29,9,Nail Extension,Nail Extension service offered by Aura Nail Bar Bengaluru.,2300.00,90
+30,9,Gel Nail Art,Gel Nail Art service offered by Aura Nail Bar Bengaluru.,1600.00,75
+31,9,Manicure,Manicure service offered by Aura Nail Bar Bengaluru.,800.00,45
+32,10,Aromatherapy,Aromatherapy service offered by Prime Grooming Studio Ahmedabad.,2500.00,60
+33,10,Deep Tissue Massage,Deep Tissue Massage service offered by Prime Grooming Studio Ahmedabad.,2800.00,75
+34,10,Swedish Massage,Swedish Massage service offered by Prime Grooming Studio Ahmedabad.,2200.00,60
+35,10,Body Polish,Body Polish service offered by Prime Grooming Studio Ahmedabad.,1700.00,60
+36,11,Hair Spa,Hair Spa service offered by Elite Skin Clinic Nagpur.,1100.00,60
+37,11,Keratin Treatment,Keratin Treatment service offered by Elite Skin Clinic Nagpur.,4500.00,180
+38,11,Hair Coloring,Hair Coloring service offered by Elite Skin Clinic Nagpur.,2400.00,120
+39,12,Head Massage,Head Massage service offered by Studio Salon Pune.,200.00,20
+40,12,Haircut and Beard,Haircut and Beard service offered by Studio Salon Pune.,400.00,45
+41,12,Beard Trim,Beard Trim service offered by Studio Salon Pune.,180.00,20
+42,12,Classic Haircut,Classic Haircut service offered by Studio Salon Pune.,250.00,30
+43,13,Classic Haircut,Classic Haircut service offered by Prime Spa & Wellness Mumbai.,250.00,30
+44,13,Haircut and Beard,Haircut and Beard service offered by Prime Spa & Wellness Mumbai.,500.00,45
+45,13,Head Massage,Head Massage service offered by Prime Spa & Wellness Mumbai.,200.00,20
+46,13,Beard Trim,Beard Trim service offered by Prime Spa & Wellness Mumbai.,180.00,20
+47,14,Hair Coloring,Hair Coloring service offered by Glow Skin Clinic Nashik.,2400.00,120
+48,14,Hair Spa,Hair Spa service offered by Glow Skin Clinic Nashik.,1200.00,60
+49,14,Haircut,Haircut service offered by Glow Skin Clinic Nashik.,350.00,30
+50,15,Skin Consultation,Skin Consultation service offered by Glow Spa & Wellness Aurangabad.,600.00,30
+51,15,Facial,Facial service offered by Glow Spa & Wellness Aurangabad.,1500.00,60
+52,15,Cleanup,Cleanup service offered by Glow Spa & Wellness Aurangabad.,800.00,40
+53,15,Acne Treatment,Acne Treatment service offered by Glow Spa & Wellness Aurangabad.,2100.00,60
+54,16,Keratin Treatment,Keratin Treatment service offered by Style Nail Bar Indore.,4500.00,180
+55,16,Haircut,Haircut service offered by Style Nail Bar Indore.,350.00,30
+56,16,Hair Spa,Hair Spa service offered by Style Nail Bar Indore.,1100.00,60
+57,17,Hair Spa,Hair Spa service offered by Style Skin Clinic Bhopal.,1200.00,60
+58,17,Haircut,Haircut service offered by Style Skin Clinic Bhopal.,250.00,30
+59,17,Hair Coloring,Hair Coloring service offered by Style Skin Clinic Bhopal.,2500.00,120
+60,18,Aromatherapy,Aromatherapy service offered by Blush Beauty Lounge Hyderabad.,2600.00,60
+61,18,Deep Tissue Massage,Deep Tissue Massage service offered by Blush Beauty Lounge Hyderabad.,2700.00,75
+62,18,Swedish Massage,Swedish Massage service offered by Blush Beauty Lounge Hyderabad.,2300.00,60
+63,18,Body Polish,Body Polish service offered by Blush Beauty Lounge Hyderabad.,1800.00,60
+64,19,Gel Nail Art,Gel Nail Art service offered by Urban Nail Bar Bengaluru.,1500.00,75
+65,19,Pedicure,Pedicure service offered by Urban Nail Bar Bengaluru.,1000.00,60
+66,19,Manicure,Manicure service offered by Urban Nail Bar Bengaluru.,800.00,45
+67,19,Nail Extension,Nail Extension service offered by Urban Nail Bar Bengaluru.,2200.00,90
+68,20,Keratin Treatment,Keratin Treatment service offered by Blush Spa & Wellness Ahmedabad.,4500.00,180
+69,20,Haircut,Haircut service offered by Blush Spa & Wellness Ahmedabad.,350.00,30
+70,20,Hair Spa,Hair Spa service offered by Blush Spa & Wellness Ahmedabad.,1200.00,60
+71,20,Blow Dry,Blow Dry service offered by Blush Spa & Wellness Ahmedabad.,500.00,45
+72,21,Manicure,Manicure service offered by Glow Salon Nagpur.,600.00,45
+73,21,Gel Nail Art,Gel Nail Art service offered by Glow Salon Nagpur.,1500.00,75
+74,21,Pedicure,Pedicure service offered by Glow Salon Nagpur.,900.00,60
+75,21,Nail Extension,Nail Extension service offered by Glow Salon Nagpur.,2300.00,90
+76,22,Manicure,Manicure service offered by Elite Beauty Lounge Pune.,700.00,45
+77,22,Nail Extension,Nail Extension service offered by Elite Beauty Lounge Pune.,2300.00,90
+78,22,Pedicure,Pedicure service offered by Elite Beauty Lounge Pune.,1000.00,60
+79,22,Gel Nail Art,Gel Nail Art service offered by Elite Beauty Lounge Pune.,1400.00,75
+80,23,Pedicure,Pedicure service offered by Elite Spa & Wellness Mumbai.,900.00,60
+81,23,Gel Nail Art,Gel Nail Art service offered by Elite Spa & Wellness Mumbai.,1400.00,75
+82,23,Manicure,Manicure service offered by Elite Spa & Wellness Mumbai.,800.00,45
+83,24,Beard Trim,Beard Trim service offered by Royal Nail Bar Nashik.,80.00,20
+84,24,Classic Haircut,Classic Haircut service offered by Royal Nail Bar Nashik.,250.00,30
+85,24,Head Massage,Head Massage service offered by Royal Nail Bar Nashik.,400.00,20
+86,25,Acne Treatment,Acne Treatment service offered by Aura Skin Clinic Aurangabad.,2000.00,60
+87,25,Cleanup,Cleanup service offered by Aura Skin Clinic Aurangabad.,800.00,40
+88,25,Skin Consultation,Skin Consultation service offered by Aura Skin Clinic Aurangabad.,500.00,30
+89,25,Facial,Facial service offered by Aura Skin Clinic Aurangabad.,1600.00,60
+90,26,Pedicure,Pedicure service offered by The Salon Indore.,1000.00,60
+91,26,Manicure,Manicure service offered by The Salon Indore.,700.00,45
+92,26,Nail Extension,Nail Extension service offered by The Salon Indore.,2200.00,90
+93,27,Acne Treatment,Acne Treatment service offered by Urban Nail Bar Bhopal.,2100.00,60
+94,27,Skin Consultation,Skin Consultation service offered by Urban Nail Bar Bhopal.,500.00,30
+95,27,Cleanup,Cleanup service offered by Urban Nail Bar Bhopal.,800.00,40
+96,28,Body Polish,Body Polish service offered by Urban Salon Hyderabad.,1800.00,60
+97,28,Deep Tissue Massage,Deep Tissue Massage service offered by Urban Salon Hyderabad.,2800.00,75
+98,28,Aromatherapy,Aromatherapy service offered by Urban Salon Hyderabad.,2500.00,60
+99,28,Swedish Massage,Swedish Massage service offered by Urban Salon Hyderabad.,2300.00,60
+100,29,Blow Dry,Blow Dry service offered by Urban Spa & Wellness Bengaluru.,700.00,45
+101,29,Haircut,Haircut service offered by Urban Spa & Wellness Bengaluru.,450.00,30
+102,29,Hair Spa,Hair Spa service offered by Urban Spa & Wellness Bengaluru.,1300.00,60
+103,30,Skin Consultation,Skin Consultation service offered by The Beauty Lounge Ahmedabad.,500.00,30
+104,30,Facial,Facial service offered by The Beauty Lounge Ahmedabad.,1400.00,60
+105,30,Acne Treatment,Acne Treatment service offered by The Beauty Lounge Ahmedabad.,2100.00,60

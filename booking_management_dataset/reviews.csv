@@ -1,0 +1,401 @@
+﻿review_id,customer_id,business_id,booking_id,rating,review_text,created_at
+1,30,20,279,4.0,Great service and friendly staff.,2026-03-05 18:00:00
+2,22,27,941,4.5,Great service and friendly staff.,2026-09-24 18:00:00
+3,197,14,809,4.5,Excellent experience. I would visit again.,2026-07-01 18:00:00
+4,161,18,277,4.5,"Service was okay, but waiting time could improve.",2026-02-09 18:00:00
+5,189,12,898,3.5,Professional service and clean premises.,2026-08-15 18:00:00
+6,175,15,447,4.0,Great service and friendly staff.,2026-03-22 18:00:00
+7,40,22,264,5.0,Professional service and clean premises.,2026-11-13 18:00:00
+8,300,30,547,4.5,Excellent experience. I would visit again.,2026-01-19 18:00:00
+9,76,12,335,4.5,Good experience; booking was easy.,2026-03-30 18:00:00
+10,186,24,124,3.5,Great service and friendly staff.,2026-08-20 18:00:00
+11,296,27,171,5.0,Excellent experience. I would visit again.,2026-06-03 18:00:00
+12,207,28,254,4.0,Great service and friendly staff.,2026-02-03 18:00:00
+13,95,7,337,4.5,Very satisfied with the results.,2026-06-17 18:00:00
+14,166,26,859,5.0,Great service and friendly staff.,2026-04-17 18:00:00
+15,85,11,433,4.0,"Service was okay, but waiting time could improve.",2026-10-16 18:00:00
+16,216,4,816,4.5,Very satisfied with the results.,2026-03-29 18:00:00
+17,128,9,29,4.5,Good experience; booking was easy.,2026-06-02 18:00:00
+18,49,18,973,5.0,Good experience; booking was easy.,2026-09-08 18:00:00
+19,4,19,87,5.0,Good experience; booking was easy.,2026-07-17 18:00:00
+20,168,16,333,5.0,Professional service and clean premises.,2026-09-29 18:00:00
+21,223,10,980,3.0,Good experience; booking was easy.,2026-07-15 18:00:00
+22,265,18,117,4.5,Great service and friendly staff.,2026-06-06 18:00:00
+23,265,13,79,4.5,"Service was okay, but waiting time could improve.",2026-05-29 18:00:00
+24,218,14,450,4.0,Professional service and clean premises.,2026-10-21 18:00:00
+25,241,26,554,4.5,"Service was okay, but waiting time could improve.",2026-09-22 18:00:00
+26,98,7,708,3.5,Very satisfied with the results.,2026-02-23 18:00:00
+27,222,4,949,4.5,"Service was okay, but waiting time could improve.",2026-04-08 18:00:00
+28,167,28,129,5.0,"Service was okay, but waiting time could improve.",2026-10-09 18:00:00
+29,135,30,549,5.0,"Service was okay, but waiting time could improve.",2026-03-12 18:00:00
+30,39,21,281,5.0,Good experience; booking was easy.,2026-08-10 18:00:00
+31,186,29,411,4.0,Excellent experience. I would visit again.,2026-05-05 18:00:00
+32,239,19,242,5.0,Excellent experience. I would visit again.,2026-08-30 18:00:00
+33,127,8,616,3.5,Good experience; booking was easy.,2026-07-05 18:00:00
+34,86,24,592,4.5,Professional service and clean premises.,2026-08-04 18:00:00
+35,202,5,175,4.0,Great service and friendly staff.,2026-02-14 18:00:00
+36,53,23,699,2.0,Good experience; booking was easy.,2026-10-31 18:00:00
+37,60,1,234,4.5,Good experience; booking was easy.,2026-11-04 18:00:00
+38,79,23,1000,5.0,Good experience; booking was easy.,2026-02-15 18:00:00
+39,185,23,456,4.5,Professional service and clean premises.,2026-02-15 18:00:00
+40,135,8,104,2.0,Great service and friendly staff.,2026-07-25 18:00:00
+41,213,28,259,5.0,Professional service and clean premises.,2026-04-08 18:00:00
+42,170,19,570,4.5,Great service and friendly staff.,2026-04-16 18:00:00
+43,138,18,510,4.5,Good experience; booking was easy.,2026-05-12 18:00:00
+44,144,25,939,4.5,Great service and friendly staff.,2026-06-07 18:00:00
+45,96,7,624,4.5,Professional service and clean premises.,2026-04-13 18:00:00
+46,244,23,303,5.0,Professional service and clean premises.,2026-03-18 18:00:00
+47,244,29,83,5.0,Professional service and clean premises.,2026-09-19 18:00:00
+48,104,18,709,4.5,Excellent experience. I would visit again.,2026-03-09 18:00:00
+49,223,1,274,4.5,Professional service and clean premises.,2026-07-19 18:00:00
+50,227,27,37,4.0,Excellent experience. I would visit again.,2026-07-13 18:00:00
+51,93,25,205,4.5,Excellent experience. I would visit again.,2026-07-23 18:00:00
+52,122,12,230,5.0,Good experience; booking was easy.,2026-04-22 18:00:00
+53,117,11,123,5.0,Very satisfied with the results.,2026-06-02 18:00:00
+54,165,1,632,4.0,"Service was okay, but waiting time could improve.",2026-06-18 18:00:00
+55,65,21,780,4.5,Excellent experience. I would visit again.,2026-01-22 18:00:00
+56,12,10,331,3.0,"Service was okay, but waiting time could improve.",2026-09-02 18:00:00
+57,61,13,382,5.0,Professional service and clean premises.,2026-07-12 18:00:00
+58,81,16,148,5.0,"Service was okay, but waiting time could improve.",2026-06-24 18:00:00
+59,231,13,883,5.0,Good experience; booking was easy.,2026-04-12 18:00:00
+60,21,28,9,4.5,Good experience; booking was easy.,2026-06-10 18:00:00
+61,95,5,872,5.0,"Service was okay, but waiting time could improve.",2026-09-21 18:00:00
+62,136,6,283,4.5,Very satisfied with the results.,2026-09-12 18:00:00
+63,4,18,134,4.5,Professional service and clean premises.,2026-07-30 18:00:00
+64,252,11,18,4.0,"Service was okay, but waiting time could improve.",2026-05-26 18:00:00
+65,140,10,136,5.0,Excellent experience. I would visit again.,2026-07-31 18:00:00
+66,102,29,932,5.0,Great service and friendly staff.,2026-01-11 18:00:00
+67,55,11,246,4.5,Very satisfied with the results.,2026-02-07 18:00:00
+68,223,1,692,4.5,Great service and friendly staff.,2026-04-14 18:00:00
+69,222,14,461,5.0,Great service and friendly staff.,2026-10-26 18:00:00
+70,42,12,633,4.0,Very satisfied with the results.,2026-02-24 18:00:00
+71,112,24,170,4.5,Very satisfied with the results.,2026-06-19 18:00:00
+72,44,17,689,5.0,Professional service and clean premises.,2026-03-06 18:00:00
+73,35,16,379,4.5,Good experience; booking was easy.,2026-04-04 18:00:00
+74,233,10,946,4.0,Professional service and clean premises.,2026-08-20 18:00:00
+75,56,1,82,4.5,Great service and friendly staff.,2026-09-16 18:00:00
+76,7,4,142,3.5,Excellent experience. I would visit again.,2026-08-15 18:00:00
+77,122,4,881,4.0,Very satisfied with the results.,2026-08-07 18:00:00
+78,276,6,659,5.0,Excellent experience. I would visit again.,2026-01-16 18:00:00
+79,76,25,845,4.0,Great service and friendly staff.,2026-06-05 18:00:00
+80,6,8,899,4.5,Great service and friendly staff.,2026-01-09 18:00:00
+81,300,8,460,4.0,Professional service and clean premises.,2026-10-24 18:00:00
+82,229,3,577,5.0,Excellent experience. I would visit again.,2026-05-09 18:00:00
+83,199,22,158,5.0,Great service and friendly staff.,2026-01-26 18:00:00
+84,285,28,977,4.0,Professional service and clean premises.,2026-08-08 18:00:00
+85,193,28,950,3.5,"Service was okay, but waiting time could improve.",2026-05-16 18:00:00
+86,176,8,315,5.0,"Service was okay, but waiting time could improve.",2026-11-10 18:00:00
+87,135,27,5,5.0,Good experience; booking was easy.,2026-07-30 18:00:00
+88,7,10,747,5.0,Very satisfied with the results.,2026-01-31 18:00:00
+89,184,22,163,4.0,Professional service and clean premises.,2026-02-27 18:00:00
+90,3,14,318,5.0,Great service and friendly staff.,2026-09-02 18:00:00
+91,183,5,756,4.0,Great service and friendly staff.,2026-07-31 18:00:00
+92,198,8,186,4.5,Professional service and clean premises.,2026-06-12 18:00:00
+93,7,4,914,4.5,Excellent experience. I would visit again.,2026-05-20 18:00:00
+94,212,9,400,3.5,"Service was okay, but waiting time could improve.",2026-03-25 18:00:00
+95,6,1,132,5.0,Great service and friendly staff.,2026-06-29 18:00:00
+96,185,12,119,5.0,Excellent experience. I would visit again.,2026-01-12 18:00:00
+97,238,16,585,5.0,Very satisfied with the results.,2026-02-14 18:00:00
+98,54,9,127,5.0,Professional service and clean premises.,2026-02-15 18:00:00
+99,171,23,414,5.0,Very satisfied with the results.,2026-03-27 18:00:00
+100,176,10,540,5.0,Good experience; booking was easy.,2026-09-25 18:00:00
+101,207,27,19,5.0,Good experience; booking was easy.,2026-08-25 18:00:00
+102,268,15,294,4.5,Excellent experience. I would visit again.,2026-10-25 18:00:00
+103,61,8,423,3.0,Great service and friendly staff.,2026-05-21 18:00:00
+104,33,9,70,5.0,Good experience; booking was easy.,2026-01-22 18:00:00
+105,249,2,312,5.0,Good experience; booking was easy.,2026-04-22 18:00:00
+106,192,1,55,5.0,Professional service and clean premises.,2026-03-16 18:00:00
+107,6,25,365,5.0,"Service was okay, but waiting time could improve.",2026-11-06 18:00:00
+108,65,14,897,5.0,Very satisfied with the results.,2026-10-12 18:00:00
+109,118,6,434,3.5,Excellent experience. I would visit again.,2026-05-19 18:00:00
+110,42,10,774,5.0,"Service was okay, but waiting time could improve.",2026-10-01 18:00:00
+111,39,6,38,4.5,Excellent experience. I would visit again.,2026-09-22 18:00:00
+112,216,17,740,5.0,Excellent experience. I would visit again.,2026-02-14 18:00:00
+113,297,6,267,4.5,Very satisfied with the results.,2026-05-31 18:00:00
+114,143,22,403,4.0,Great service and friendly staff.,2026-01-22 18:00:00
+115,126,1,352,5.0,Professional service and clean premises.,2026-09-13 18:00:00
+116,295,28,109,4.0,Very satisfied with the results.,2026-04-07 18:00:00
+117,105,26,981,5.0,Very satisfied with the results.,2026-11-11 18:00:00
+118,152,23,715,5.0,Very satisfied with the results.,2026-03-03 18:00:00
+119,170,26,244,5.0,Excellent experience. I would visit again.,2026-09-12 18:00:00
+120,27,20,889,4.5,Professional service and clean premises.,2026-04-29 18:00:00
+121,286,21,420,5.0,Good experience; booking was easy.,2026-02-15 18:00:00
+122,187,11,705,5.0,Good experience; booking was easy.,2026-02-21 18:00:00
+123,120,17,599,4.5,Very satisfied with the results.,2026-01-13 18:00:00
+124,146,15,372,3.5,Good experience; booking was easy.,2026-08-17 18:00:00
+125,195,14,701,4.5,Very satisfied with the results.,2026-05-01 18:00:00
+126,196,13,256,5.0,Excellent experience. I would visit again.,2026-10-08 18:00:00
+127,286,22,383,4.5,Great service and friendly staff.,2026-09-14 18:00:00
+128,77,7,401,4.5,Professional service and clean premises.,2026-06-12 18:00:00
+129,12,17,804,4.5,Great service and friendly staff.,2026-07-06 18:00:00
+130,83,22,215,4.5,"Service was okay, but waiting time could improve.",2026-08-23 18:00:00
+131,25,25,590,4.0,Professional service and clean premises.,2026-05-13 18:00:00
+132,108,22,801,5.0,Excellent experience. I would visit again.,2026-06-15 18:00:00
+133,217,9,773,4.5,"Service was okay, but waiting time could improve.",2026-04-04 18:00:00
+134,26,7,203,5.0,"Service was okay, but waiting time could improve.",2026-07-27 18:00:00
+135,79,6,336,5.0,Good experience; booking was easy.,2026-01-25 18:00:00
+136,201,6,587,5.0,Excellent experience. I would visit again.,2026-01-06 18:00:00
+137,161,16,820,4.5,Excellent experience. I would visit again.,2026-07-25 18:00:00
+138,129,10,563,4.5,"Service was okay, but waiting time could improve.",2026-11-09 18:00:00
+139,146,26,856,3.0,Professional service and clean premises.,2026-05-19 18:00:00
+140,74,5,495,4.5,Excellent experience. I would visit again.,2026-06-06 18:00:00
+141,109,1,829,4.5,Very satisfied with the results.,2026-07-20 18:00:00
+142,81,3,97,5.0,"Service was okay, but waiting time could improve.",2026-07-04 18:00:00
+143,3,14,855,4.0,Professional service and clean premises.,2026-01-05 18:00:00
+144,176,8,603,4.0,Professional service and clean premises.,2026-05-10 18:00:00
+145,134,25,516,5.0,Great service and friendly staff.,2026-05-07 18:00:00
+146,259,6,42,5.0,"Service was okay, but waiting time could improve.",2026-10-04 18:00:00
+147,62,17,869,4.5,Great service and friendly staff.,2026-04-19 18:00:00
+148,129,8,690,4.0,Good experience; booking was easy.,2026-07-14 18:00:00
+149,194,21,966,4.0,Great service and friendly staff.,2026-05-22 18:00:00
+150,247,4,288,3.0,Great service and friendly staff.,2026-06-22 18:00:00
+151,283,4,341,4.5,"Service was okay, but waiting time could improve.",2026-07-28 18:00:00
+152,203,4,523,2.0,Excellent experience. I would visit again.,2026-04-03 18:00:00
+153,27,11,428,5.0,"Service was okay, but waiting time could improve.",2026-07-06 18:00:00
+154,289,29,728,3.0,"Service was okay, but waiting time could improve.",2026-06-08 18:00:00
+155,261,27,437,4.5,"Service was okay, but waiting time could improve.",2026-10-29 18:00:00
+156,227,21,604,5.0,Good experience; booking was easy.,2026-09-12 18:00:00
+157,20,20,304,4.5,Professional service and clean premises.,2026-11-11 18:00:00
+158,282,3,834,4.5,Good experience; booking was easy.,2026-04-19 18:00:00
+159,214,26,36,5.0,Great service and friendly staff.,2026-01-30 18:00:00
+160,295,4,652,4.5,Very satisfied with the results.,2026-08-07 18:00:00
+161,255,16,220,3.5,Excellent experience. I would visit again.,2026-05-05 18:00:00
+162,31,28,13,4.0,Excellent experience. I would visit again.,2026-08-04 18:00:00
+163,71,9,947,5.0,Very satisfied with the results.,2026-02-11 18:00:00
+164,165,7,704,5.0,Good experience; booking was easy.,2026-05-29 18:00:00
+165,228,6,538,4.0,Great service and friendly staff.,2026-01-25 18:00:00
+166,60,3,656,4.0,"Service was okay, but waiting time could improve.",2026-09-23 18:00:00
+167,132,25,763,4.5,Great service and friendly staff.,2026-03-05 18:00:00
+168,165,13,503,5.0,Great service and friendly staff.,2026-09-09 18:00:00
+169,5,15,915,5.0,Great service and friendly staff.,2026-09-05 18:00:00
+170,241,15,265,5.0,Great service and friendly staff.,2026-10-24 18:00:00
+171,256,12,140,4.0,"Service was okay, but waiting time could improve.",2026-06-23 18:00:00
+172,190,23,676,4.5,Great service and friendly staff.,2026-11-11 18:00:00
+173,87,10,505,5.0,Professional service and clean premises.,2026-05-11 18:00:00
+174,142,22,89,4.5,Great service and friendly staff.,2026-08-02 18:00:00
+175,35,28,890,4.0,Good experience; booking was easy.,2026-02-12 18:00:00
+176,150,29,651,5.0,Excellent experience. I would visit again.,2026-04-22 18:00:00
+177,186,6,473,5.0,"Service was okay, but waiting time could improve.",2026-08-15 18:00:00
+178,42,29,894,5.0,Good experience; booking was easy.,2026-05-20 18:00:00
+179,247,24,545,4.0,"Service was okay, but waiting time could improve.",2026-07-17 18:00:00
+180,285,9,39,4.5,Very satisfied with the results.,2026-11-01 18:00:00
+181,258,2,469,4.5,Professional service and clean premises.,2026-08-12 18:00:00
+182,178,26,150,5.0,Very satisfied with the results.,2026-04-09 18:00:00
+183,197,22,290,5.0,Very satisfied with the results.,2026-07-20 18:00:00
+184,4,22,627,4.0,"Service was okay, but waiting time could improve.",2026-02-24 18:00:00
+185,298,2,354,4.5,"Service was okay, but waiting time could improve.",2026-08-30 18:00:00
+186,92,28,157,5.0,Excellent experience. I would visit again.,2026-02-25 18:00:00
+187,189,2,923,5.0,Very satisfied with the results.,2026-11-03 18:00:00
+188,189,20,986,5.0,Very satisfied with the results.,2026-10-17 18:00:00
+189,184,3,197,4.5,Good experience; booking was easy.,2026-03-10 18:00:00
+190,75,24,644,3.0,Good experience; booking was easy.,2026-01-18 18:00:00
+191,277,8,131,4.5,Great service and friendly staff.,2026-06-12 18:00:00
+192,117,2,919,5.0,Excellent experience. I would visit again.,2026-01-11 18:00:00
+193,105,19,721,4.5,Great service and friendly staff.,2026-08-19 18:00:00
+194,123,18,326,5.0,Great service and friendly staff.,2026-10-26 18:00:00
+195,217,15,491,5.0,"Service was okay, but waiting time could improve.",2026-08-06 18:00:00
+196,158,28,832,4.5,Great service and friendly staff.,2026-08-29 18:00:00
+197,63,13,439,3.5,Very satisfied with the results.,2026-06-19 18:00:00
+198,92,28,647,5.0,Excellent experience. I would visit again.,2026-06-05 18:00:00
+199,47,12,289,3.5,Great service and friendly staff.,2026-08-29 18:00:00
+200,76,9,617,4.0,Professional service and clean premises.,2026-10-28 18:00:00
+201,47,13,405,5.0,Professional service and clean premises.,2026-02-27 18:00:00
+202,34,26,533,5.0,Great service and friendly staff.,2026-08-17 18:00:00
+203,132,13,610,5.0,Good experience; booking was easy.,2026-08-26 18:00:00
+204,40,17,356,4.0,Very satisfied with the results.,2026-04-05 18:00:00
+205,116,21,895,4.0,Very satisfied with the results.,2026-09-02 18:00:00
+206,53,7,359,5.0,Professional service and clean premises.,2026-04-07 18:00:00
+207,18,3,662,4.5,Excellent experience. I would visit again.,2026-06-04 18:00:00
+208,180,29,688,4.5,Great service and friendly staff.,2026-07-03 18:00:00
+209,221,11,178,4.0,Excellent experience. I would visit again.,2026-02-27 18:00:00
+210,244,10,273,5.0,"Service was okay, but waiting time could improve.",2026-07-18 18:00:00
+211,213,26,346,4.5,Great service and friendly staff.,2026-03-27 18:00:00
+212,29,16,408,3.5,Professional service and clean premises.,2026-03-01 18:00:00
+213,13,30,46,4.0,Great service and friendly staff.,2026-09-22 18:00:00
+214,8,24,98,4.5,"Service was okay, but waiting time could improve.",2026-02-16 18:00:00
+215,61,24,91,4.0,Professional service and clean premises.,2026-03-26 18:00:00
+216,23,30,180,5.0,"Service was okay, but waiting time could improve.",2026-07-15 18:00:00
+217,185,23,371,5.0,Great service and friendly staff.,2026-01-26 18:00:00
+218,98,11,232,4.5,"Service was okay, but waiting time could improve.",2026-10-01 18:00:00
+219,212,30,226,4.5,"Service was okay, but waiting time could improve.",2026-06-08 18:00:00
+220,44,13,176,4.0,Very satisfied with the results.,2026-03-08 18:00:00
+221,161,17,924,4.0,Very satisfied with the results.,2026-07-13 18:00:00
+222,92,11,555,5.0,Professional service and clean premises.,2026-09-10 18:00:00
+223,229,22,343,3.0,Great service and friendly staff.,2026-09-20 18:00:00
+224,5,10,3,5.0,"Service was okay, but waiting time could improve.",2026-09-24 18:00:00
+225,224,4,861,3.5,Very satisfied with the results.,2026-06-10 18:00:00
+226,61,3,562,4.5,Professional service and clean premises.,2026-10-10 18:00:00
+227,300,18,660,4.5,Professional service and clean premises.,2026-03-03 18:00:00
+228,31,9,907,4.5,"Service was okay, but waiting time could improve.",2026-09-12 18:00:00
+229,264,21,75,3.5,Good experience; booking was easy.,2026-03-19 18:00:00
+230,69,25,558,4.5,"Service was okay, but waiting time could improve.",2026-08-21 18:00:00
+231,133,18,183,5.0,Excellent experience. I would visit again.,2026-01-10 18:00:00
+232,217,3,446,4.5,Excellent experience. I would visit again.,2026-04-11 18:00:00
+233,90,21,95,3.5,Excellent experience. I would visit again.,2026-01-11 18:00:00
+234,70,1,416,4.5,Very satisfied with the results.,2026-06-06 18:00:00
+235,277,28,685,5.0,Professional service and clean premises.,2026-06-07 18:00:00
+236,89,7,467,5.0,Good experience; booking was easy.,2026-02-24 18:00:00
+237,286,20,952,4.5,Great service and friendly staff.,2026-01-23 18:00:00
+238,263,5,57,4.0,Excellent experience. I would visit again.,2026-04-27 18:00:00
+239,269,30,193,4.0,"Service was okay, but waiting time could improve.",2026-03-18 18:00:00
+240,19,29,818,4.0,Very satisfied with the results.,2026-01-13 18:00:00
+241,298,4,112,4.5,"Service was okay, but waiting time could improve.",2026-11-12 18:00:00
+242,88,29,368,4.0,"Service was okay, but waiting time could improve.",2026-02-20 18:00:00
+243,246,3,722,5.0,Professional service and clean premises.,2026-08-29 18:00:00
+244,109,1,222,4.5,Great service and friendly staff.,2026-05-25 18:00:00
+245,272,16,44,4.5,Good experience; booking was easy.,2026-01-10 18:00:00
+246,250,26,74,4.0,Good experience; booking was easy.,2026-01-08 18:00:00
+247,48,29,775,4.0,Excellent experience. I would visit again.,2026-06-06 18:00:00
+248,138,29,11,3.5,Excellent experience. I would visit again.,2026-06-26 18:00:00
+249,39,5,760,3.5,Great service and friendly staff.,2026-01-09 18:00:00
+250,86,3,934,5.0,Excellent experience. I would visit again.,2026-09-29 18:00:00
+251,80,14,88,5.0,Excellent experience. I would visit again.,2026-05-13 18:00:00
+252,112,10,557,3.5,Good experience; booking was easy.,2026-10-22 18:00:00
+253,279,10,730,5.0,"Service was okay, but waiting time could improve.",2026-03-14 18:00:00
+254,288,9,970,5.0,Excellent experience. I would visit again.,2026-10-01 18:00:00
+255,260,8,306,5.0,Great service and friendly staff.,2026-05-25 18:00:00
+256,57,21,137,3.5,Good experience; booking was easy.,2026-05-23 18:00:00
+257,272,16,395,3.5,Excellent experience. I would visit again.,2026-07-02 18:00:00
+258,246,15,245,5.0,Professional service and clean premises.,2026-06-30 18:00:00
+259,18,17,810,5.0,Very satisfied with the results.,2026-08-03 18:00:00
+260,65,24,125,4.5,Professional service and clean premises.,2026-05-12 18:00:00
+261,81,1,188,5.0,Excellent experience. I would visit again.,2026-07-01 18:00:00
+262,108,19,272,4.0,Professional service and clean premises.,2026-05-17 18:00:00
+263,205,3,443,5.0,Excellent experience. I would visit again.,2026-03-26 18:00:00
+264,186,21,929,4.5,Professional service and clean premises.,2026-08-21 18:00:00
+265,63,27,821,3.0,Great service and friendly staff.,2026-02-25 18:00:00
+266,145,16,697,4.5,Great service and friendly staff.,2026-05-07 18:00:00
+267,137,17,327,5.0,"Service was okay, but waiting time could improve.",2026-01-30 18:00:00
+268,239,21,221,4.0,Great service and friendly staff.,2026-08-03 18:00:00
+269,244,4,571,3.5,Professional service and clean premises.,2026-06-06 18:00:00
+270,251,1,496,4.5,Great service and friendly staff.,2026-07-01 18:00:00
+271,262,17,96,5.0,"Service was okay, but waiting time could improve.",2026-03-28 18:00:00
+272,26,8,918,4.5,Professional service and clean premises.,2026-04-07 18:00:00
+273,275,13,963,4.5,Very satisfied with the results.,2026-03-25 18:00:00
+274,236,11,643,5.0,Professional service and clean premises.,2026-04-26 18:00:00
+275,239,22,853,5.0,Professional service and clean premises.,2026-10-14 18:00:00
+276,95,26,322,4.5,Very satisfied with the results.,2026-08-27 18:00:00
+277,255,10,951,2.0,Good experience; booking was easy.,2026-02-20 18:00:00
+278,137,4,694,4.5,Good experience; booking was easy.,2026-10-13 18:00:00
+279,236,6,833,4.5,Good experience; booking was easy.,2026-09-01 18:00:00
+280,176,1,626,4.0,Professional service and clean premises.,2026-09-06 18:00:00
+281,265,23,417,4.0,Great service and friendly staff.,2026-08-01 18:00:00
+282,93,14,438,5.0,"Service was okay, but waiting time could improve.",2026-09-15 18:00:00
+283,135,24,548,5.0,Great service and friendly staff.,2026-10-11 18:00:00
+284,178,24,995,4.5,Great service and friendly staff.,2026-10-15 18:00:00
+285,261,13,713,5.0,Professional service and clean premises.,2026-07-26 18:00:00
+286,129,18,50,5.0,Excellent experience. I would visit again.,2026-05-17 18:00:00
+287,128,7,529,5.0,"Service was okay, but waiting time could improve.",2026-06-13 18:00:00
+288,125,25,102,5.0,Excellent experience. I would visit again.,2026-08-27 18:00:00
+289,49,17,143,5.0,Great service and friendly staff.,2026-07-20 18:00:00
+290,35,19,537,5.0,Professional service and clean premises.,2026-09-23 18:00:00
+291,89,7,807,5.0,Very satisfied with the results.,2026-07-25 18:00:00
+292,214,7,567,4.0,Very satisfied with the results.,2026-10-14 18:00:00
+293,249,7,770,4.0,Excellent experience. I would visit again.,2026-03-02 18:00:00
+294,11,10,332,5.0,Very satisfied with the results.,2026-01-14 18:00:00
+295,227,29,361,5.0,Professional service and clean premises.,2026-06-09 18:00:00
+296,223,3,93,4.0,Very satisfied with the results.,2026-04-29 18:00:00
+297,268,21,589,5.0,"Service was okay, but waiting time could improve.",2026-07-23 18:00:00
+298,235,14,784,4.5,Great service and friendly staff.,2026-10-14 18:00:00
+299,13,15,49,4.5,Good experience; booking was easy.,2026-01-21 18:00:00
+300,169,7,813,4.0,Professional service and clean premises.,2026-05-02 18:00:00
+301,156,3,161,4.5,Good experience; booking was easy.,2026-02-23 18:00:00
+302,184,10,320,4.0,Good experience; booking was easy.,2026-01-12 18:00:00
+303,32,26,712,5.0,Great service and friendly staff.,2026-07-28 18:00:00
+304,197,13,618,3.5,"Service was okay, but waiting time could improve.",2026-09-24 18:00:00
+305,141,11,217,4.0,Great service and friendly staff.,2026-09-27 18:00:00
+306,37,18,442,4.5,"Service was okay, but waiting time could improve.",2026-02-22 18:00:00
+307,275,26,691,3.5,Excellent experience. I would visit again.,2026-08-17 18:00:00
+308,262,2,344,4.5,Good experience; booking was easy.,2026-03-18 18:00:00
+309,54,13,374,5.0,Good experience; booking was easy.,2026-03-05 18:00:00
+310,6,7,996,3.5,Professional service and clean premises.,2026-09-27 18:00:00
+311,263,21,539,5.0,Very satisfied with the results.,2026-10-26 18:00:00
+312,17,1,790,5.0,Excellent experience. I would visit again.,2026-07-15 18:00:00
+313,54,17,4,5.0,Good experience; booking was easy.,2026-02-28 18:00:00
+314,196,21,639,4.0,Good experience; booking was easy.,2026-05-04 18:00:00
+315,49,30,997,3.5,Professional service and clean premises.,2026-09-19 18:00:00
+316,20,22,286,4.5,Excellent experience. I would visit again.,2026-03-20 18:00:00
+317,196,21,103,3.0,Excellent experience. I would visit again.,2026-06-13 18:00:00
+318,139,14,199,4.5,Excellent experience. I would visit again.,2026-04-19 18:00:00
+319,174,10,759,5.0,Very satisfied with the results.,2026-01-22 18:00:00
+320,20,9,700,5.0,Professional service and clean premises.,2026-08-07 18:00:00
+321,195,24,201,3.5,"Service was okay, but waiting time could improve.",2026-11-11 18:00:00
+322,217,22,648,5.0,Professional service and clean premises.,2026-07-20 18:00:00
+323,137,30,628,4.5,Professional service and clean premises.,2026-06-24 18:00:00
+324,18,27,410,5.0,"Service was okay, but waiting time could improve.",2026-05-08 18:00:00
+325,291,25,349,4.0,Excellent experience. I would visit again.,2026-04-06 18:00:00
+326,144,24,432,5.0,"Service was okay, but waiting time could improve.",2026-05-25 18:00:00
+327,6,6,574,5.0,Good experience; booking was easy.,2026-07-21 18:00:00
+328,242,20,999,5.0,Good experience; booking was easy.,2026-04-04 18:00:00
+329,262,14,702,3.0,Good experience; booking was easy.,2026-06-06 18:00:00
+330,227,24,195,5.0,Good experience; booking was easy.,2026-05-22 18:00:00
+331,243,17,974,4.0,Great service and friendly staff.,2026-09-15 18:00:00
+332,109,20,753,4.5,"Service was okay, but waiting time could improve.",2026-04-08 18:00:00
+333,287,12,493,3.0,Excellent experience. I would visit again.,2026-03-03 18:00:00
+334,8,6,146,4.0,Excellent experience. I would visit again.,2026-03-05 18:00:00
+335,98,20,593,5.0,Very satisfied with the results.,2026-08-09 18:00:00
+336,14,25,896,5.0,Good experience; booking was easy.,2026-01-13 18:00:00
+337,186,1,546,4.5,Good experience; booking was easy.,2026-01-18 18:00:00
+338,136,12,169,3.0,Good experience; booking was easy.,2026-05-17 18:00:00
+339,266,15,865,5.0,Very satisfied with the results.,2026-01-29 18:00:00
+340,127,4,488,3.5,Good experience; booking was easy.,2026-07-05 18:00:00
+341,170,26,227,3.5,Very satisfied with the results.,2026-03-18 18:00:00
+342,142,8,99,4.5,Excellent experience. I would visit again.,2026-08-22 18:00:00
+343,20,28,882,4.0,"Service was okay, but waiting time could improve.",2026-07-16 18:00:00
+344,84,13,667,4.5,Excellent experience. I would visit again.,2026-05-15 18:00:00
+345,38,24,936,5.0,"Service was okay, but waiting time could improve.",2026-08-02 18:00:00
+346,155,27,350,5.0,Very satisfied with the results.,2026-10-15 18:00:00
+347,12,25,168,5.0,"Service was okay, but waiting time could improve.",2026-02-22 18:00:00
+348,258,26,711,5.0,Good experience; booking was easy.,2026-11-06 18:00:00
+349,204,25,769,4.5,"Service was okay, but waiting time could improve.",2026-07-28 18:00:00
+350,296,12,762,4.0,Professional service and clean premises.,2026-02-10 18:00:00
+351,7,25,726,4.0,Excellent experience. I would visit again.,2026-05-08 18:00:00
+352,105,5,605,4.0,Professional service and clean premises.,2026-11-03 18:00:00
+353,13,19,530,5.0,Very satisfied with the results.,2026-05-07 18:00:00
+354,255,11,560,5.0,Great service and friendly staff.,2026-01-18 18:00:00
+355,158,23,229,3.5,Great service and friendly staff.,2026-01-18 18:00:00
+356,247,1,609,5.0,"Service was okay, but waiting time could improve.",2026-02-12 18:00:00
+357,75,26,116,4.5,Very satisfied with the results.,2026-01-10 18:00:00
+358,263,19,462,4.5,Excellent experience. I would visit again.,2026-02-02 18:00:00
+359,129,29,151,3.0,Good experience; booking was easy.,2026-08-17 18:00:00
+360,87,2,506,5.0,Good experience; booking was easy.,2026-01-15 18:00:00
+361,285,15,512,5.0,"Service was okay, but waiting time could improve.",2026-08-30 18:00:00
+362,172,24,324,4.5,Great service and friendly staff.,2026-07-07 18:00:00
+363,287,12,710,4.5,Great service and friendly staff.,2026-03-04 18:00:00
+364,243,17,887,4.5,Great service and friendly staff.,2026-10-16 18:00:00
+365,58,3,640,4.0,"Service was okay, but waiting time could improve.",2026-11-01 18:00:00
+366,235,24,313,5.0,Great service and friendly staff.,2026-07-06 18:00:00
+367,120,16,522,4.5,Good experience; booking was easy.,2026-05-25 18:00:00
+368,233,22,397,5.0,Good experience; booking was easy.,2026-01-15 18:00:00
+369,285,13,257,4.5,"Service was okay, but waiting time could improve.",2026-03-21 18:00:00
+370,300,13,707,4.5,Great service and friendly staff.,2026-03-11 18:00:00
+371,147,9,236,5.0,"Service was okay, but waiting time could improve.",2026-08-14 18:00:00
+372,261,25,944,5.0,Professional service and clean premises.,2026-11-06 18:00:00
+373,254,6,979,4.0,Professional service and clean premises.,2026-10-10 18:00:00
+374,126,13,739,3.0,Great service and friendly staff.,2026-10-03 18:00:00
+375,116,5,190,5.0,Excellent experience. I would visit again.,2026-03-12 18:00:00
+376,208,13,839,5.0,Excellent experience. I would visit again.,2026-04-23 18:00:00
+377,239,16,243,3.5,Good experience; booking was easy.,2026-03-20 18:00:00
+378,12,11,182,5.0,"Service was okay, but waiting time could improve.",2026-10-03 18:00:00
+379,75,11,778,3.5,Good experience; booking was easy.,2026-03-22 18:00:00
+380,219,10,449,5.0,Great service and friendly staff.,2026-10-13 18:00:00
+381,191,27,921,5.0,"Service was okay, but waiting time could improve.",2026-08-12 18:00:00
+382,75,28,214,4.5,Excellent experience. I would visit again.,2026-06-24 18:00:00
+383,7,15,211,5.0,Great service and friendly staff.,2026-10-11 18:00:00
+384,212,30,477,3.5,Professional service and clean premises.,2026-09-24 18:00:00
+385,252,16,198,4.5,Great service and friendly staff.,2026-04-13 18:00:00
+386,52,10,60,4.5,Professional service and clean premises.,2026-04-12 18:00:00
+387,223,2,479,4.0,"Service was okay, but waiting time could improve.",2026-03-20 18:00:00
+388,11,6,464,4.5,"Service was okay, but waiting time could improve.",2026-04-13 18:00:00
+389,222,22,396,4.5,Very satisfied with the results.,2026-04-17 18:00:00
+390,113,3,805,5.0,Great service and friendly staff.,2026-03-07 18:00:00
+391,270,28,263,4.0,Professional service and clean premises.,2026-09-26 18:00:00
+392,117,14,370,4.5,Great service and friendly staff.,2026-03-07 18:00:00
+393,34,4,534,4.5,Great service and friendly staff.,2026-06-04 18:00:00
+394,136,6,81,4.5,Great service and friendly staff.,2026-11-02 18:00:00
+395,9,5,258,4.5,Great service and friendly staff.,2026-08-17 18:00:00
+396,113,22,848,4.0,Good experience; booking was easy.,2026-09-15 18:00:00
+397,201,7,968,4.0,Professional service and clean premises.,2026-06-15 18:00:00
+398,254,2,435,4.5,"Service was okay, but waiting time could improve.",2026-10-17 18:00:00
+399,73,14,507,4.5,Very satisfied with the results.,2026-07-15 18:00:00
+400,223,13,669,4.5,Good experience; booking was easy.,2026-02-12 18:00:00

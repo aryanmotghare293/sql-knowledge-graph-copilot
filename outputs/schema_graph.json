@@ -1,0 +1,137 @@
+{
+    "directed": true,
+    "multigraph": false,
+    "graph": {},
+    "nodes": [
+        {
+            "node_type": "table",
+            "label": "availability",
+            "id": "availability"
+        },
+        {
+            "node_type": "table",
+            "label": "bookings",
+            "id": "bookings"
+        },
+        {
+            "node_type": "table",
+            "label": "business_owners",
+            "id": "business_owners"
+        },
+        {
+            "node_type": "table",
+            "label": "businesses",
+            "id": "businesses"
+        },
+        {
+            "node_type": "table",
+            "label": "customers",
+            "id": "customers"
+        },
+        {
+            "node_type": "table",
+            "label": "employees",
+            "id": "employees"
+        },
+        {
+            "node_type": "table",
+            "label": "locations",
+            "id": "locations"
+        },
+        {
+            "node_type": "table",
+            "label": "payments",
+            "id": "payments"
+        },
+        {
+            "node_type": "table",
+            "label": "reviews",
+            "id": "reviews"
+        },
+        {
+            "node_type": "table",
+            "label": "services",
+            "id": "services"
+        }
+    ],
+    "edges": [
+        {
+            "relationship": "FOREIGN KEY",
+            "foreign_key": "employee_id",
+            "source": "availability",
+            "target": "employees"
+        },
+        {
+            "relationship": "FOREIGN KEY",
+            "foreign_key": "business_id",
+            "source": "bookings",
+            "target": "businesses"
+        },
+        {
+            "relationship": "FOREIGN KEY",
+            "foreign_key": "customer_id",
+            "source": "bookings",
+            "target": "customers"
+        },
+        {
+            "relationship": "FOREIGN KEY",
+            "foreign_key": "employee_id",
+            "source": "bookings",
+            "target": "employees"
+        },
+        {
+            "relationship": "FOREIGN KEY",
+            "foreign_key": "service_id",
+            "source": "bookings",
+            "target": "services"
+        },
+        {
+            "relationship": "FOREIGN KEY",
+            "foreign_key": "owner_id",
+            "source": "businesses",
+            "target": "business_owners"
+        },
+        {
+            "relationship": "FOREIGN KEY",
+            "foreign_key": "business_id",
+            "source": "employees",
+            "target": "businesses"
+        },
+        {
+            "relationship": "FOREIGN KEY",
+            "foreign_key": "business_id",
+            "source": "locations",
+            "target": "businesses"
+        },
+        {
+            "relationship": "FOREIGN KEY",
+            "foreign_key": "booking_id",
+            "source": "payments",
+            "target": "bookings"
+        },
+        {
+            "relationship": "FOREIGN KEY",
+            "foreign_key": "booking_id",
+            "source": "reviews",
+            "target": "bookings"
+        },
+        {
+            "relationship": "FOREIGN KEY",
+            "foreign_key": "business_id",
+            "source": "reviews",
+            "target": "businesses"
+        },
+        {
+            "relationship": "FOREIGN KEY",
+            "foreign_key": "customer_id",
+            "source": "reviews",
+            "target": "customers"
+        },
+        {
+            "relationship": "FOREIGN KEY",
+            "foreign_key": "business_id",
+            "source": "services",
+            "target": "businesses"
+        }
+    ]
+}

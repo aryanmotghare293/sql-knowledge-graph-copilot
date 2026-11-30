@@ -1,0 +1,31 @@
+﻿business_id,owner_id,business_name,business_type,email,phone,status
+1,1,Blush Beauty Lounge Nagpur,Barber Shop,contact1@example.com,+918589915144,active
+2,1,Glow Nail Bar Pune,Beauty Clinic,contact2@example.com,+919727210979,active
+3,2,Elite Grooming Studio Mumbai,Spa,contact3@example.com,+918629748727,active
+4,2,Royal Skin Clinic Nashik,Nail Studio,contact4@example.com,+918392783743,active
+5,3,Royal Salon Aurangabad,Salon,contact5@example.com,+918354860540,active
+6,3,Royal Nail Bar Indore,Salon,contact6@example.com,+918351531223,active
+7,4,Aura Skin Clinic Bhopal,Barber Shop,contact7@example.com,+918970753705,active
+8,4,Royal Skin Clinic Hyderabad,Spa,contact8@example.com,+919411057787,active
+9,5,Aura Nail Bar Bengaluru,Nail Studio,contact9@example.com,+918715412119,active
+10,5,Prime Grooming Studio Ahmedabad,Spa,contact10@example.com,+917390452952,active
+11,6,Elite Skin Clinic Nagpur,Salon,contact11@example.com,+917687117441,active
+12,6,Studio Salon Pune,Barber Shop,contact12@example.com,+918652563013,active
+13,7,Prime Spa & Wellness Mumbai,Barber Shop,contact13@example.com,+919376087131,active
+14,7,Glow Skin Clinic Nashik,Salon,contact14@example.com,+919306270004,active
+15,8,Glow Spa & Wellness Aurangabad,Beauty Clinic,contact15@example.com,+918867302554,active
+16,8,Style Nail Bar Indore,Salon,contact16@example.com,+917767303988,active
+17,9,Style Skin Clinic Bhopal,Salon,contact17@example.com,+919180395476,active
+18,9,Blush Beauty Lounge Hyderabad,Spa,contact18@example.com,+919316615266,inactive
+19,10,Urban Nail Bar Bengaluru,Nail Studio,contact19@example.com,+918392239675,active
+20,10,Blush Spa & Wellness Ahmedabad,Salon,contact20@example.com,+918028439863,active
+21,11,Glow Salon Nagpur,Nail Studio,contact21@example.com,+919087313121,active
+22,11,Elite Beauty Lounge Pune,Nail Studio,contact22@example.com,+919833608204,active
+23,12,Elite Spa & Wellness Mumbai,Nail Studio,contact23@example.com,+919266341635,active
+24,12,Royal Nail Bar Nashik,Barber Shop,contact24@example.com,+919962958940,active
+25,13,Aura Skin Clinic Aurangabad,Beauty Clinic,contact25@example.com,+919791205006,active
+26,13,The Salon Indore,Nail Studio,contact26@example.com,+918064746525,active
+27,14,Urban Nail Bar Bhopal,Beauty Clinic,contact27@example.com,+919379074819,active
+28,14,Urban Salon Hyderabad,Spa,contact28@example.com,+919710566582,active
+29,15,Urban Spa & Wellness Bengaluru,Salon,contact29@example.com,+917304330003,active
+30,15,The Beauty Lounge Ahmedabad,Beauty Clinic,contact30@example.com,+919315992115,active
