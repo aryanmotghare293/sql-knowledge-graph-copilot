@@ -1,0 +1,317 @@
+[
+  {
+    "id": 1,
+    "question": "Which five business owners generated the highest total paid revenue across their businesses, and how many distinct completed bookings, active customers, and businesses contributed to that revenue?",
+    "generated_sql": "SELECT \n    bo.owner_id,\n    bo.owner_name,\n    SUM(p.amount) AS total_paid_revenue,\n    COUNT(DISTINCT CASE WHEN b.booking_status = 'completed' THEN b.booking_id END) AS completed_bookings_count,\n    COUNT(DISTINCT b.customer_id) AS active_customers_count,\n    COUNT(DISTINCT biz.business_id) AS businesses_count\nFROM business_owners bo\nJOIN businesses biz ON bo.owner_id = biz.owner_id\nJOIN bookings b ON biz.business_id = b.business_id\nJOIN payments p ON b.booking_id = p.booking_id\nWHERE p.payment_status = 'paid'\nGROUP BY bo.owner_id, bo.owner_name\nORDER BY total_paid_revenue DESC\nLIMIT 5;",
+    "execution_status": "success",
+    "execution_details": 5
+  },
+  {
+    "id": 2,
+    "question": "Which businesses have an above-average number of completed bookings but below-average paid revenue per completed booking compared with all businesses?",
+    "generated_sql": "",
+    "execution_status": "copilot_failed",
+    "execution_details": "Unknown or unauthorized tables: ['business_stats', 'overall_averages']"
+  },
+  {
+    "id": 3,
+    "question": "Identify customers who have completed bookings with at least three different business owners and have paid more than the average total spending of all customers. Show their spending, booking count, and number of businesses visited.",
+    "generated_sql": "SELECT \n    c.customer_id,\n    c.first_name,\n    c.last_name,\n    SUM(p.amount) AS total_spending,\n    COUNT(DISTINCT b.booking_id) AS booking_count,\n    COUNT(DISTINCT b.business_id) AS businesses_visited_count\nFROM customers c\nJOIN bookings b ON c.customer_id = b.customer_id\nJOIN businesses bs ON b.business_id = bs.business_id\nJOIN payments p ON b.booking_id = p.booking_id\nWHERE b.booking_status = 'completed'\n  AND p.payment_status = 'paid'\nGROUP BY c.customer_id, c.first_name, c.last_name\nHAVING COUNT(DISTINCT bs.owner_id) >= 3\n   AND SUM(p.amount) > (\n       SELECT AVG(customer_total)\n       FROM (\n           SELECT SUM(p2.amount) AS customer_total\n           FROM customers c2\n           JOIN bookings b2 ON c2.customer_id = b2.customer_id\n           JOIN payments p2 ON b2.booking_id = p2.booking_id\n           WHERE b2.booking_status = 'completed'\n             AND p2.payment_status = 'paid'\n           GROUP BY c2.customer_id\n       ) AS all_customers_spending\n   );",
+    "execution_status": "success",
+    "execution_details": 50
+  },
+  {
+    "id": 4,
+    "question": "Which services generate the highest paid revenue across different locations, and what percentage of each location's total revenue does each service contribute?",
+    "generated_sql": "SELECT \n    l.location_id,\n    l.city,\n    l.state,\n    s.service_id,\n    s.service_name,\n    SUM(p.amount) AS service_revenue,\n    SUM(SUM(p.amount)) OVER (PARTITION BY l.location_id) AS location_total_revenue,\n    (SUM(p.amount) / SUM(SUM(p.amount)) OVER (PARTITION BY l.location_id)) * 100 AS revenue_percentage\nFROM locations l\nJOIN bookings b ON l.business_id = b.business_id\nJOIN services s ON b.service_id = s.service_id\nJOIN payments p ON b.booking_id = p.booking_id AND p.payment_status = 'paid'\nGROUP BY l.location_id, l.city, l.state, s.service_id, s.service_name\nORDER BY l.location_id, service_revenue DESC;",
+    "execution_status": "success",
+    "execution_details": 138
+  },
+  {
+    "id": 5,
+    "question": "Find business owners whose businesses collectively generate more revenue than the average owner but have fewer completed bookings than the average owner.",
+    "generated_sql": "",
+    "execution_status": "copilot_failed",
+    "execution_details": "Unknown or unauthorized tables: ['overall_averages', 'owner_stats']"
+  },
+  {
+    "id": 6,
+    "question": "Rank businesses by paid revenue per completed booking within each location. Return the top three businesses per location, including ties.",
+    "generated_sql": "SELECT \n    location_id,\n    business_id,\n    business_name,\n    city,\n    state,\n    paid_revenue_per_completed_booking,\n    ranking\nFROM (\n    SELECT \n        l.location_id,\n        l.city,\n        l.state,\n        b.business_id,\n        b.business_name,\n        SUM(CASE WHEN bk.booking_status = 'completed' AND p.payment_status = 'paid' THEN p.amount ELSE 0 END) / \n        NULLIF(COUNT(DISTINCT CASE WHEN bk.booking_status = 'completed' THEN bk.booking_id END), 0) AS paid_revenue_per_completed_booking,\n        DENSE_RANK() OVER (\n            PARTITION BY l.location_id \n            ORDER BY (\n                SUM(CASE WHEN bk.booking_status = 'completed' AND p.payment_status = 'paid' THEN p.amount ELSE 0 END) / \n                NULLIF(COUNT(DISTINCT CASE WHEN bk.booking_status = 'completed' THEN bk.booking_id END), 0)\n            ) DESC\n        ) AS ranking\n    FROM locations l\n    JOIN businesses b ON l.business_id = b.business_id\n    LEFT JOIN bookings bk ON b.business_id = bk.business_id\n    LEFT JOIN payments p ON bk.booking_id = p.booking_id\n    GROUP BY l.location_id, l.city, l.state, b.business_id, b.business_name\n) ranked_businesses\nWHERE ranking <= 3;",
+    "execution_status": "success",
+    "execution_details": 40
+  },
+  {
+    "id": 7,
+    "question": "Which business owners depend most heavily on a single business for their total paid revenue? Show owners with at least two revenue-generating businesses and calculate the percentage contributed by their highest-revenue business.",
+    "generated_sql": "",
+    "execution_status": "copilot_failed",
+    "execution_details": "Unknown or unauthorized tables: ['business_revenue', 'owner_stats']"
+  },
+  {
+    "id": 8,
+    "question": "Find the top five services by paid revenue and calculate their cumulative percentage contribution to total revenue, ordered from highest to lowest revenue.",
+    "generated_sql": "SELECT \n    s.service_id,\n    s.service_name,\n    SUM(p.amount) AS paid_revenue,\n    (SUM(SUM(p.amount)) OVER (ORDER BY SUM(p.amount) DESC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) \n     / SUM(SUM(p.amount)) OVER ()) * 100 AS cumulative_percentage_contribution\nFROM services s\nJOIN bookings b ON s.service_id = b.service_id\nJOIN payments p ON b.booking_id = p.booking_id\nWHERE p.payment_status = 'paid'\nGROUP BY s.service_id, s.service_name\nORDER BY paid_revenue DESC\nLIMIT 5;",
+    "execution_status": "success",
+    "execution_details": 5
+  },
+  {
+    "id": 9,
+    "question": "Which businesses have high booking volumes but low revenue efficiency? Define high volume as above-average completed bookings and low efficiency as below-average paid revenue per completed booking.",
+    "generated_sql": "",
+    "execution_status": "copilot_failed",
+    "execution_details": "Unknown or unauthorized tables: ['averages', 'business_stats']"
+  },
+  {
+    "id": 10,
+    "question": "Calculate the median paid revenue per completed booking across businesses in each location, and identify businesses performing below that median despite having above-average booking volume.",
+    "generated_sql": "",
+    "execution_status": "copilot_failed",
+    "execution_details": "Unknown or unauthorized tables: ['business_stats', 'location_medians']"
+  },
+  {
+    "id": 11,
+    "question": "Rank business owners by total paid revenue within each location, based on revenue generated by their businesses in that location. Return only the top three owners per location using a ranking method that preserves ties.",
+    "generated_sql": "SELECT \n    location_id,\n    city,\n    state,\n    owner_id,\n    owner_name,\n    total_revenue,\n    ranking\nFROM (\n    SELECT \n        l.location_id,\n        l.city,\n        l.state,\n        bo.owner_id,\n        bo.owner_name,\n        COALESCE(SUM(p.amount), 0) AS total_revenue,\n        DENSE_RANK() OVER (\n            PARTITION BY l.location_id \n            ORDER BY COALESCE(SUM(p.amount), 0) DESC\n        ) AS ranking\n    FROM locations l\n    JOIN businesses b ON l.business_id = b.business_id\n    JOIN business_owners bo ON b.owner_id = bo.owner_id\n    LEFT JOIN bookings bk ON b.business_id = bk.business_id\n    LEFT JOIN payments p ON bk.booking_id = p.booking_id AND p.payment_status = 'paid'\n    GROUP BY \n        l.location_id, \n        l.city, \n        l.state, \n        bo.owner_id, \n        bo.owner_name\n) ranked_owners\nWHERE ranking <= 3;",
+    "execution_status": "success",
+    "execution_details": 40
+  },
+  {
+    "id": 12,
+    "question": "Calculate each business's paid revenue by month, its previous month's revenue, and its month-over-month percentage growth. Handle months with zero revenue and avoid division by zero.",
+    "generated_sql": "",
+    "execution_status": "copilot_failed",
+    "execution_details": "Unknown or unauthorized tables: ['business_months', 'complete_grid', 'lagged_revenue', 'monthly_revenue', 'months']"
+  },
+  {
+    "id": 13,
+    "question": "Identify the top three customers by total paid spending within each location, based on bookings at businesses in that location. Include their spending and percentage contribution to the location's total revenue.",
+    "generated_sql": "SELECT \n    location_id,\n    city,\n    state,\n    customer_id,\n    first_name,\n    last_name,\n    customer_spending,\n    location_total_revenue,\n    ROUND((customer_spending / location_total_revenue) * 100, 2) AS percentage_contribution\nFROM (\n    SELECT \n        l.location_id,\n        l.city,\n        l.state,\n        c.customer_id,\n        c.first_name,\n        c.last_name,\n        SUM(p.amount) AS customer_spending,\n        SUM(SUM(p.amount)) OVER (PARTITION BY l.location_id) AS location_total_revenue,\n        DENSE_RANK() OVER (\n            PARTITION BY l.location_id \n            ORDER BY SUM(p.amount) DESC\n        ) AS rnk\n    FROM locations l\n    JOIN bookings b ON l.business_id = b.business_id\n    JOIN customers c ON b.customer_id = c.customer_id\n    JOIN payments p ON b.booking_id = p.booking_id AND p.payment_status = 'paid'\n    GROUP BY \n        l.location_id, \n        l.city, \n        l.state, \n        c.customer_id, \n        c.first_name, \n        c.last_name\n) ranked_customers\nWHERE rnk <= 3\nORDER BY location_id, customer_spending DESC;",
+    "execution_status": "success",
+    "execution_details": 297
+  },
+  {
+    "id": 14,
+    "question": "For each business, calculate its paid revenue, its location's average business revenue, and the percentage by which the business is above or below that average.",
+    "generated_sql": "",
+    "execution_status": "copilot_failed",
+    "execution_details": "Unknown or unauthorized tables: ['business_revenue', 'location_avg_revenue']"
+  },
+  {
+    "id": 15,
+    "question": "Find the smallest number of businesses responsible for at least 80% of total paid revenue, using cumulative revenue ordered from highest to lowest.",
+    "generated_sql": "",
+    "execution_status": "copilot_failed",
+    "execution_details": "Unknown or unauthorized tables: ['business_revenue', 'ranked_revenue']"
+  },
+  {
+    "id": 16,
+    "question": "Find customers who have completed at least three bookings with the same business but have never completed a booking with any other business. Show their total paid spending.",
+    "generated_sql": "SELECT \n    c.customer_id,\n    c.first_name,\n    c.last_name,\n    SUM(p.amount) AS total_paid_spending\nFROM customers c\nJOIN bookings b ON c.customer_id = b.customer_id\nJOIN payments p ON b.booking_id = p.booking_id AND p.payment_status = 'paid'\nWHERE b.booking_status = 'completed'\n  AND c.customer_id NOT IN (\n      SELECT b_other.customer_id\n      FROM bookings b_other\n      WHERE b_other.booking_status = 'completed'\n      GROUP BY b_other.customer_id\n      HAVING COUNT(DISTINCT b_other.business_id) > 1\n  )\nGROUP BY c.customer_id, c.first_name, c.last_name\nHAVING SUM(CASE WHEN b.booking_status = 'completed' THEN 1 ELSE 0 END) >= 3;",
+    "execution_status": "success",
+    "execution_details": null
+  },
+  {
+    "id": 17,
+    "question": "Identify customers whose first completed booking was with one business owner and whose most recent completed booking was with a different owner.",
+    "generated_sql": "SELECT c.customer_id, c.first_name, c.last_name, c.email\nFROM customers c\nJOIN (\n    SELECT \n        b.customer_id,\n        MIN(b.booking_date) AS first_date,\n        MAX(b.booking_date) AS last_date\n    FROM bookings b\n    WHERE b.booking_status = 'completed'\n    GROUP BY b.customer_id\n) cb_dates ON c.customer_id = cb_dates.customer_id\nJOIN bookings b_first ON b_first.customer_id = cb_dates.customer_id \n    AND b_first.booking_date = cb_dates.first_date \n    AND b_first.booking_status = 'completed'\nJOIN businesses bus_first ON b_first.business_id = bus_first.business_id\nJOIN bookings b_last ON b_last.customer_id = cb_dates.customer_id \n    AND b_last.booking_date = cb_dates.last_date \n    AND b_last.booking_status = 'completed'\nJOIN businesses bus_last ON b_last.business_id = bus_last.business_id\nWHERE bus_first.owner_id <> bus_last.owner_id\nGROUP BY c.customer_id, c.first_name, c.last_name, c.email;",
+    "execution_status": "success",
+    "execution_details": 167
+  },
+  {
+    "id": 18,
+    "question": "Which customers have completed bookings for at least three distinct services and whose average paid spending per completed booking exceeds the overall average?",
+    "generated_sql": "SELECT \n    c.customer_id,\n    c.first_name,\n    c.last_name,\n    COUNT(DISTINCT b.service_id) AS distinct_services_count,\n    AVG(p.amount) AS avg_customer_spending\nFROM customers c\nJOIN bookings b ON c.customer_id = b.customer_id\nJOIN payments p ON b.booking_id = p.booking_id\nWHERE b.booking_status = 'completed'\n  AND p.payment_status = 'paid'\nGROUP BY c.customer_id, c.first_name, c.last_name\nHAVING COUNT(DISTINCT b.service_id) >= 3\n   AND AVG(p.amount) > (\n       SELECT AVG(p_overall.amount)\n       FROM payments p_overall\n       JOIN bookings b_overall ON p_overall.booking_id = b_overall.booking_id\n       WHERE b_overall.booking_status = 'completed'\n         AND p_overall.payment_status = 'paid'\n   );",
+    "execution_status": "success",
+    "execution_details": 35
+  },
+  {
+    "id": 19,
+    "question": "Find customers who have both cancelled and completed bookings. Calculate their cancellation rate and total paid revenue from completed bookings, and return only customers with a cancellation rate above 30%.",
+    "generated_sql": "SELECT \n    c.customer_id,\n    c.first_name,\n    c.last_name,\n    SUM(CASE WHEN b.booking_status = 'cancelled' THEN 1 ELSE 0 END) * 100.0 / COUNT(b.booking_id) AS cancellation_rate,\n    COALESCE(SUM(CASE WHEN b.booking_status = 'completed' THEN p.amount ELSE 0 END), 0) AS total_paid_revenue\nFROM customers c\nJOIN bookings b ON c.customer_id = b.customer_id\nLEFT JOIN payments p ON b.booking_id = p.booking_id AND p.payment_status = 'paid'\nGROUP BY c.customer_id, c.first_name, c.last_name\nHAVING \n    SUM(CASE WHEN b.booking_status = 'cancelled' THEN 1 ELSE 0 END) > 0\n    AND SUM(CASE WHEN b.booking_status = 'completed' THEN 1 ELSE 0 END) > 0\n    AND (SUM(CASE WHEN b.booking_status = 'cancelled' THEN 1 ELSE 0 END) * 100.0 / COUNT(b.booking_id)) > 30;",
+    "execution_status": "success",
+    "execution_details": 28
+  },
+  {
+    "id": 20,
+    "question": "Identify customers who have booked every distinct service offered by a particular business, counting only completed bookings. Return the customer, business, and number of services covered.",
+    "generated_sql": "SELECT \n    b.customer_id,\n    b.business_id,\n    COUNT(DISTINCT b.service_id) AS services_covered\nFROM bookings b\nJOIN services s ON b.business_id = s.business_id AND b.service_id = s.service_id\nWHERE b.booking_status = 'completed'\nGROUP BY b.customer_id, b.business_id\nHAVING COUNT(DISTINCT b.service_id) = (\n    SELECT COUNT(DISTINCT s2.service_id)\n    FROM services s2\n    WHERE s2.business_id = b.business_id\n);",
+    "execution_status": "success",
+    "execution_details": null
+  },
+  {
+    "id": 21,
+    "question": "Which businesses have above-average paid revenue but below-average customer ratings? Include only businesses with at least five reviews.",
+    "generated_sql": "SELECT \n    b.business_id,\n    b.business_name,\n    COALESCE(rev.total_paid_revenue, 0) AS total_paid_revenue,\n    rev_stats.avg_rating AS average_customer_rating\nFROM businesses b\nJOIN (\n    SELECT \n        b_in.business_id,\n        SUM(CASE WHEN p.payment_status = 'paid' THEN p.amount ELSE 0 END) AS total_paid_revenue\n    FROM businesses b_in\n    LEFT JOIN bookings bk ON b_in.business_id = bk.business_id\n    LEFT JOIN payments p ON bk.booking_id = p.booking_id\n    GROUP BY b_in.business_id\n) rev ON b.business_id = rev.business_id\nJOIN (\n    SELECT \n        b_in.business_id,\n        AVG(r.rating) AS avg_rating,\n        COUNT(r.review_id) AS review_count\n    FROM businesses b_in\n    JOIN reviews r ON b_in.business_id = r.business_id\n    GROUP BY b_in.business_id\n    HAVING COUNT(r.review_id) >= 5\n) rev_stats ON b.business_id = rev_stats.business_id\nWHERE rev.total_paid_revenue > (\n    SELECT AVG(total_rev) \n    FROM (\n        SELECT SUM(CASE WHEN p2.payment_status = 'paid' THEN p2.amount ELSE 0 END) AS total_rev\n        FROM businesses b2\n        LEFT JOIN bookings bk2 ON b2.business_id = bk2.business_id\n        LEFT JOIN payments p2 ON bk2.booking_id = p2.booking_id\n        GROUP BY b2.business_id\n    ) AS all_rev\n)\nAND rev_stats.avg_rating < (\n    SELECT AVG(avg_rat) \n    FROM (\n        SELECT AVG(r2.rating) AS avg_rat\n        FROM businesses b3\n        JOIN reviews r2 ON b3.business_id = r2.business_id\n        GROUP BY b3.business_id\n        HAVING COUNT(r2.review_id) >= 5\n    ) AS all_ratings\n);",
+    "execution_status": "success",
+    "execution_details": 6
+  },
+  {
+    "id": 22,
+    "question": "Rank businesses within each location by average review rating, considering only businesses with at least five reviews. Return the top three ranks and show their paid revenue.",
+    "generated_sql": "SELECT \n    ranked_businesses.location_id,\n    ranked_businesses.city,\n    ranked_businesses.state,\n    ranked_businesses.business_id,\n    ranked_businesses.avg_rating,\n    ranked_businesses.review_count,\n    ranked_businesses.ranking,\n    COALESCE(rev.paid_revenue, 0.00) AS paid_revenue\nFROM (\n    SELECT \n        l.location_id,\n        l.city,\n        l.state,\n        b.business_id,\n        AVG(r.rating) AS avg_rating,\n        COUNT(r.review_id) AS review_count,\n        DENSE_RANK() OVER (PARTITION BY l.location_id ORDER BY AVG(r.rating) DESC) AS ranking\n    FROM businesses b\n    JOIN locations l ON b.business_id = l.business_id\n    JOIN reviews r ON b.business_id = r.business_id\n    GROUP BY l.location_id, l.city, l.state, b.business_id\n    HAVING COUNT(r.review_id) >= 5\n) ranked_businesses\nLEFT JOIN (\n    SELECT \n        b.business_id,\n        SUM(p.amount) AS paid_revenue\n    FROM businesses b\n    JOIN bookings bk ON b.business_id = bk.business_id\n    JOIN payments p ON bk.booking_id = p.booking_id\n    WHERE p.payment_status = 'paid'\n    GROUP BY b.business_id\n) rev ON ranked_businesses.business_id = rev.business_id\nWHERE ranked_businesses.ranking <= 3\nORDER BY ranked_businesses.location_id, ranked_businesses.ranking;",
+    "execution_status": "success",
+    "execution_details": 40
+  },
+  {
+    "id": 23,
+    "question": "Find businesses that generate more paid revenue than the average business in their location but have a higher cancellation rate than the location average.",
+    "generated_sql": "",
+    "execution_status": "copilot_failed",
+    "execution_details": "Unknown or unauthorized tables: ['business_stats', 'location_averages']"
+  },
+  {
+    "id": 24,
+    "question": "Identify business owners whose highest-revenue business has a lower average review rating than their lowest-revenue business, considering only businesses with at least one review.",
+    "generated_sql": "",
+    "execution_status": "copilot_failed",
+    "execution_details": "Unknown or unauthorized tables: ['business_stats', 'owner_extremes', 'ranked_businesses']"
+  },
+  {
+    "id": 25,
+    "question": "Find businesses with high customer satisfaction but low commercial performance: average rating above 4.0, at least five reviews, and paid revenue below the average business revenue in their location.",
+    "generated_sql": "",
+    "execution_status": "copilot_failed",
+    "execution_details": "Invalid MySQL syntax: Required keyword: 'expressions' missing for <class 'sqlglot.expressions.core.Aliases'>. Line 26, Col: 10.\n  d_revenue) AS avg_location_revenue\n    FROM business_stats\n    GROUP BY city, state\n)\nbsel AS (\n    \u001b[4mSELECT\u001b[0m \n        bs.business_id,\n        bs.business_name,\n        bs.avg_rating,\n        bs.review_count,\n"
+  },
+  {
+    "id": 26,
+    "question": "Find business owners whose monthly paid revenue increased for three consecutive months. Show the monthly revenue values and percentage growth.",
+    "generated_sql": "",
+    "execution_status": "copilot_failed",
+    "execution_details": "Unknown or unauthorized tables: ['consecutive_three', 'growth_calculated', 'marked_sequences', 'monthly_owner_revenue', 'revenue_with_lag']"
+  },
+  {
+    "id": 27,
+    "question": "Identify businesses whose paid revenue declined for two consecutive months while their completed-booking counts increased over the same period.",
+    "generated_sql": "",
+    "execution_status": "copilot_failed",
+    "execution_details": "Unknown or unauthorized tables: ['lagged_metrics', 'monthly_metrics']"
+  },
+  {
+    "id": 28,
+    "question": "Calculate monthly customer retention for each business: the percentage of customers with completed bookings in one month who also completed a booking with the same business in the following month.",
+    "generated_sql": "",
+    "execution_status": "copilot_failed",
+    "execution_details": "Unknown or unauthorized tables: ['customer_business_months']"
+  },
+  {
+    "id": 29,
+    "question": "Find the busiest day of the week for completed bookings in each location, and compare its average paid revenue per completed booking with the other days.",
+    "generated_sql": "",
+    "execution_status": "copilot_failed",
+    "execution_details": "Unknown or unauthorized tables: ['booking_revenue', 'location_day_stats', 'ranked_location_days']"
+  },
+  {
+    "id": 30,
+    "question": "Identify customers whose paid spending increased in each of their three most recent months with completed bookings. Show their monthly spending in chronological order.",
+    "generated_sql": "",
+    "execution_status": "copilot_failed",
+    "execution_details": "Unknown or unauthorized tables: ['customer_monthly_spending', 'filtered_customers', 'ranked_months', 'recent_three_months']"
+  },
+  {
+    "id": 31,
+    "question": "Which business owners would lose the largest percentage of their total paid revenue if their highest-revenue service were removed? Return the top five owners by percentage revenue loss.",
+    "generated_sql": "",
+    "execution_status": "copilot_failed",
+    "execution_details": "Unknown or unauthorized tables: ['owner_ranked_services', 'owner_service_revenue', 'owner_total_revenue']"
+  },
+  {
+    "id": 32,
+    "question": "Find businesses that outperform their location's average in paid revenue, completed-booking count, and average customer rating simultaneously. Include only businesses with at least five reviews.",
+    "generated_sql": "",
+    "execution_status": "copilot_failed",
+    "execution_details": "Unknown or unauthorized tables: ['business_stats', 'location_averages']"
+  },
+  {
+    "id": 33,
+    "question": "Identify business owners who operate in multiple locations and determine the location in which each owner generates the highest paid revenue. Show that location's share of the owner's total revenue.",
+    "generated_sql": "",
+    "execution_status": "copilot_failed",
+    "execution_details": "Unknown or unauthorized tables: ['owner_location_revenue', 'owner_total_revenue', 'ranked_locations']"
+  },
+  {
+    "id": 34,
+    "question": "Find businesses that have at least one completed booking for every service they offer, have an average review rating above 4.0, and generate above-average paid revenue.",
+    "generated_sql": "",
+    "execution_status": "copilot_failed",
+    "execution_details": "Unknown or unauthorized tables: ['average_company_revenue', 'business_ratings', 'business_revenue', 'business_services_count', 'completed_services_count']"
+  },
+  {
+    "id": 35,
+    "question": "Identify pairs of businesses under different owners that share the largest number of customers who have completed bookings with both businesses. Return the top five pairs without duplicate reversed pairs.",
+    "generated_sql": "SELECT \n    b1.business_id AS business_id_1,\n    b2.business_id AS business_id_2,\n    COUNT(DISTINCT cb1.customer_id) AS shared_customers_count\nFROM bookings cb1\nJOIN bookings cb2 \n    ON cb1.customer_id = cb2.customer_id \n    AND cb1.business_id < cb2.business_id\nJOIN businesses b1 \n    ON cb1.business_id = b1.business_id\nJOIN businesses b2 \n    ON cb2.business_id = b2.business_id\nWHERE cb1.booking_status = 'completed'\n  AND cb2.booking_status = 'completed'\n  AND b1.owner_id <> b2.owner_id\nGROUP BY b1.business_id, b2.business_id\nORDER BY shared_customers_count DESC\nLIMIT 5;",
+    "execution_status": "success",
+    "execution_details": 5
+  },
+  {
+    "id": 36,
+    "question": "Find the top three business owners by paid revenue in each location, but exclude owners whose cancellation rate exceeds the average cancellation rate for that location.",
+    "generated_sql": "",
+    "execution_status": "copilot_failed",
+    "execution_details": "Unknown or unauthorized tables: ['filtered_owners', 'location_avg_cancellation', 'owner_location_stats']"
+  },
+  {
+    "id": 37,
+    "question": "Identify businesses whose paid revenue is above the 75th percentile of business revenue but whose completed-booking count is below the median. Explain whether their higher revenue is associated with higher revenue per completed booking.",
+    "generated_sql": "",
+    "execution_status": "copilot_failed",
+    "execution_details": "Unknown or unauthorized tables: ['business_metrics', 'percentiles']"
+  },
+  {
+    "id": 38,
+    "question": "Find customers whose total paid spending is in the top 10% of customers but who have completed bookings with only one business owner. Show their spending and the owner they are associated with.",
+    "generated_sql": "",
+    "execution_status": "copilot_failed",
+    "execution_details": "Unknown or unauthorized tables: ['customerowners', 'customerspending', 'rankedspending']"
+  },
+  {
+    "id": 39,
+    "question": "Calculate total paid revenue and distinct completed bookings for every business, including businesses with zero revenue or zero completed bookings.",
+    "generated_sql": "SELECT \n    b.business_id,\n    b.business_name,\n    COALESCE(SUM(CASE WHEN p.payment_status = 'paid' THEN p.amount ELSE 0 END), 0) AS total_paid_revenue,\n    COUNT(DISTINCT CASE WHEN bk.booking_status = 'completed' THEN bk.booking_id END) AS distinct_completed_bookings\nFROM businesses b\nLEFT JOIN bookings bk ON b.business_id = bk.business_id\nLEFT JOIN payments p ON bk.booking_id = p.booking_id\nGROUP BY b.business_id, b.business_name;",
+    "execution_status": "success",
+    "execution_details": 30
+  },
+  {
+    "id": 40,
+    "question": "Calculate total paid revenue per business alongside its review count and average review rating. Ensure that joining reviews and payments does not inflate revenue.",
+    "generated_sql": "SELECT \n    b.business_id,\n    b.business_name,\n    COALESCE(SUM(DISTINCT p.amount), 0) AS total_paid_revenue,\n    COUNT(DISTINCT r.review_id) AS review_count,\n    AVG(r.rating) AS average_review_rating\nFROM businesses b\nLEFT JOIN bookings bk ON b.business_id = bk.business_id\nLEFT JOIN payments p ON bk.booking_id = p.booking_id AND p.payment_status = 'paid'\nLEFT JOIN reviews r ON b.business_id = r.business_id\nGROUP BY b.business_id, b.business_name;",
+    "execution_status": "success",
+    "execution_details": 30
+  },
+  {
+    "id": 41,
+    "question": "Find customers who have completed bookings but have no corresponding paid payment records. Return the booking IDs and associated businesses.",
+    "generated_sql": "SELECT \n    c.customer_id,\n    c.first_name,\n    c.last_name,\n    b.booking_id,\n    bu.business_id,\n    bu.business_name\nFROM bookings b\nJOIN customers c ON b.customer_id = c.customer_id\nJOIN businesses bu ON b.business_id = bu.business_id\nLEFT JOIN payments p ON b.booking_id = p.booking_id AND p.payment_status = 'paid'\nWHERE b.booking_status = 'completed'\n  AND p.payment_id IS NULL;",
+    "execution_status": "success",
+    "execution_details": 125
+  },
+  {
+    "id": 42,
+    "question": "Identify businesses with completed bookings but no reviews, and show their completed-booking count and paid revenue.",
+    "generated_sql": "SELECT \n    b.business_id,\n    b.business_name,\n    COUNT(DISTINCT bk.booking_id) AS completed_booking_count,\n    COALESCE(SUM(CASE WHEN p.payment_status = 'paid' THEN p.amount ELSE 0 END), 0) AS paid_revenue\nFROM businesses b\nJOIN bookings bk ON b.business_id = bk.business_id AND bk.booking_status = 'completed'\nLEFT JOIN payments p ON bk.booking_id = p.booking_id\nWHERE NOT EXISTS (\n    SELECT 1 \n    FROM reviews r \n    WHERE r.business_id = b.business_id\n)\nGROUP BY b.business_id, b.business_name;",
+    "execution_status": "success",
+    "execution_details": null
+  },
+  {
+    "id": 43,
+    "question": "Calculate total paid revenue by business owner and independently calculate total paid revenue from the payments table. Determine whether the owner-level totals reconcile with the overall total, accounting for any unmatched records.",
+    "generated_sql": "",
+    "execution_status": "copilot_failed",
+    "execution_details": "Gemini API request failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+  },
+  {
+    "id": 44,
+    "question": "Find the top five businesses by paid revenue, including all businesses tied at the fifth position, without returning duplicate businesses.",
+    "generated_sql": "",
+    "execution_status": "copilot_failed",
+    "execution_details": "Only one SQL statement is allowed."
+  },
+  {
+    "id": 45,
+    "question": "Calculate the cancellation rate for every business using all its bookings as the denominator, including businesses with no bookings. Handle division by zero correctly.",
+    "generated_sql": "SELECT \n    b.business_id,\n    b.business_name,\n    COUNT(bk.booking_id) AS total_bookings,\n    SUM(CASE WHEN bk.booking_status = 'cancelled' THEN 1 ELSE 0 END) AS cancelled_bookings,\n    CASE \n        WHEN COUNT(bk.booking_id) = 0 THEN 0.0000\n        ELSE SUM(CASE WHEN bk.booking_status = 'cancelled' THEN 1 ELSE 0 END) / COUNT(bk.booking_id) \n    END AS cancellation_rate\nFROM businesses b\nLEFT JOIN bookings bk ON b.business_id = bk.business_id\nGROUP BY b.business_id, b.business_name;",
+    "execution_status": "success",
+    "execution_details": 30
+  }
+]

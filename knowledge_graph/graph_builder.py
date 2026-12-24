@@ -1,79 +1,57 @@
-
+"""Build a schema graph dynamically from database_metadata.json."""
 import json
 from pathlib import Path
 
 import networkx as nx
 
-
 BASE_DIR = Path(__file__).resolve().parent.parent
-SCHEMA_FILE = BASE_DIR / "outputs" / "database_schema.md"
+METADATA_FILE = BASE_DIR / "outputs" / "database_metadata.json"
 GRAPH_FILE = BASE_DIR / "outputs" / "schema_graph.json"
 
 
-# Foreign-key relationships extracted from your database schema
-RELATIONSHIPS = [
-    ("availability", "employees", "employee_id"),
-    ("bookings", "businesses", "business_id"),
-    ("bookings", "customers", "customer_id"),
-    ("bookings", "employees", "employee_id"),
-    ("bookings", "services", "service_id"),
-    ("businesses", "business_owners", "owner_id"),
-    ("employees", "businesses", "business_id"),
-    ("locations", "businesses", "business_id"),
-    ("payments", "bookings", "booking_id"),
-    ("reviews", "bookings", "booking_id"),
-    ("reviews", "businesses", "business_id"),
-    ("reviews", "customers", "customer_id"),
-    ("services", "businesses", "business_id"),
-]
+def build_knowledge_graph(metadata_path=METADATA_FILE, graph_path=GRAPH_FILE):
+    if not metadata_path.exists():
+        raise FileNotFoundError(
+            f"{metadata_path} not found. Run "
+            "`python -m metadata.metadata_builder` first."
+        )
 
-
-def build_knowledge_graph():
+    catalog = json.loads(metadata_path.read_text(encoding="utf-8"))
     graph = nx.DiGraph()
+    tables = catalog.get("tables", {})
 
-    tables = [
-        "availability",
-        "bookings",
-        "business_owners",
-        "businesses",
-        "customers",
-        "employees",
-        "locations",
-        "payments",
-        "reviews",
-        "services",
-    ]
-
-    # Add database tables as graph nodes
-    for table in tables:
+    for table_name, table in tables.items():
         graph.add_node(
-            table,
+            table_name,
             node_type="table",
-            label=table
+            label=table_name,
+            primary_key=table.get("primary_key", []),
+            row_count=table.get("row_count"),
+            columns=[column["name"] for column in table.get("columns", [])],
         )
 
-    # Add foreign-key relationships as directed edges
-    for child, parent, foreign_key in RELATIONSHIPS:
+    for relation in catalog.get("relationships", []):
+        source = relation["from_table"]
+        target = relation["to_table"]
+        if source not in tables or target not in tables:
+            continue
         graph.add_edge(
-            child,
-            parent,
+            source,
+            target,
             relationship="FOREIGN KEY",
-            foreign_key=foreign_key
+            foreign_key=relation.get("from_columns", []),
+            referenced_columns=relation.get("to_columns", []),
+            constraint_name=relation.get("constraint_name"),
         )
 
-    # Save graph as JSON
-    GRAPH_FILE.parent.mkdir(parents=True, exist_ok=True)
-
-    graph_data = nx.node_link_data(graph, edges="edges")
-
-    with open(GRAPH_FILE, "w", encoding="utf-8") as file:
-        json.dump(graph_data, file, indent=4)
-
-    print("Knowledge graph created successfully!")
-    print("Tables:", graph.number_of_nodes())
-    print("Relationships:", graph.number_of_edges())
-    print("Saved to:", GRAPH_FILE)
-
+    graph_path.parent.mkdir(parents=True, exist_ok=True)
+    graph_path.write_text(
+        json.dumps(nx.node_link_data(graph, edges="edges"), indent=2),
+        encoding="utf-8",
+    )
+    print(f"Knowledge graph created: {graph_path}")
+    print(f"Tables: {graph.number_of_nodes()}")
+    print(f"Relationships: {graph.number_of_edges()}")
     return graph
 
 

@@ -1,0 +1,547 @@
+{
+  "database": "booking_management_db",
+  "generated_at": "2026-12-17T11:37:08.969128+00:00",
+  "sample_values_included": false,
+  "tables": {
+    "availability": {
+      "availability_id": {
+        "type": "INTEGER",
+        "nullable": false,
+        "total_rows": 497,
+        "null_count": 0,
+        "distinct_count": 497,
+        "null_percentage": 0.0
+      },
+      "employee_id": {
+        "type": "INTEGER",
+        "nullable": false,
+        "total_rows": 497,
+        "null_count": 0,
+        "distinct_count": 119,
+        "null_percentage": 0.0
+      },
+      "available_date": {
+        "type": "DATE",
+        "nullable": false,
+        "total_rows": 497,
+        "null_count": 0,
+        "distinct_count": 266,
+        "null_percentage": 0.0
+      },
+      "start_time": {
+        "type": "TIME",
+        "nullable": false,
+        "total_rows": 497,
+        "null_count": 0,
+        "distinct_count": 3,
+        "null_percentage": 0.0
+      },
+      "end_time": {
+        "type": "TIME",
+        "nullable": false,
+        "total_rows": 497,
+        "null_count": 0,
+        "distinct_count": 3,
+        "null_percentage": 0.0
+      },
+      "is_available": {
+        "type": "TINYINT",
+        "nullable": true,
+        "total_rows": 497,
+        "null_count": 0,
+        "distinct_count": 2,
+        "null_percentage": 0.0
+      }
+    },
+    "bookings": {
+      "booking_id": {
+        "type": "INTEGER",
+        "nullable": false,
+        "total_rows": 1000,
+        "null_count": 0,
+        "distinct_count": 1000,
+        "null_percentage": 0.0
+      },
+      "customer_id": {
+        "type": "INTEGER",
+        "nullable": false,
+        "total_rows": 1000,
+        "null_count": 0,
+        "distinct_count": 282,
+        "null_percentage": 0.0
+      },
+      "business_id": {
+        "type": "INTEGER",
+        "nullable": false,
+        "total_rows": 1000,
+        "null_count": 0,
+        "distinct_count": 30,
+        "null_percentage": 0.0
+      },
+      "employee_id": {
+        "type": "INTEGER",
+        "nullable": false,
+        "total_rows": 1000,
+        "null_count": 0,
+        "distinct_count": 122,
+        "null_percentage": 0.0
+      },
+      "service_id": {
+        "type": "INTEGER",
+        "nullable": false,
+        "total_rows": 1000,
+        "null_count": 0,
+        "distinct_count": 105,
+        "null_percentage": 0.0
+      },
+      "booking_date": {
+        "type": "DATE",
+        "nullable": false,
+        "total_rows": 1000,
+        "null_count": 0,
+        "distinct_count": 304,
+        "null_percentage": 0.0
+      },
+      "start_time": {
+        "type": "TIME",
+        "nullable": false,
+        "total_rows": 1000,
+        "null_count": 0,
+        "distinct_count": 16,
+        "null_percentage": 0.0
+      },
+      "end_time": {
+        "type": "TIME",
+        "nullable": false,
+        "total_rows": 1000,
+        "null_count": 0,
+        "distinct_count": 69,
+        "null_percentage": 0.0
+      },
+      "booking_status": {
+        "type": "VARCHAR(30)",
+        "nullable": true,
+        "total_rows": 1000,
+        "null_count": 0,
+        "distinct_count": 5,
+        "null_percentage": 0.0
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "nullable": true,
+        "total_rows": 1000,
+        "null_count": 0,
+        "distinct_count": 920,
+        "null_percentage": 0.0
+      }
+    },
+    "business_owners": {
+      "owner_id": {
+        "type": "INTEGER",
+        "nullable": false,
+        "total_rows": 20,
+        "null_count": 0,
+        "distinct_count": 20,
+        "null_percentage": 0.0
+      },
+      "owner_name": {
+        "type": "VARCHAR(150)",
+        "nullable": false,
+        "total_rows": 20,
+        "null_count": 0,
+        "distinct_count": 20,
+        "null_percentage": 0.0
+      },
+      "email": {
+        "type": "VARCHAR(150)",
+        "nullable": false,
+        "total_rows": 20,
+        "null_count": 0,
+        "distinct_count": 20,
+        "null_percentage": 0.0
+      },
+      "phone": {
+        "type": "VARCHAR(20)",
+        "nullable": true,
+        "total_rows": 20,
+        "null_count": 0,
+        "distinct_count": 20,
+        "null_percentage": 0.0
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "nullable": true,
+        "total_rows": 20,
+        "null_count": 0,
+        "distinct_count": 20,
+        "null_percentage": 0.0
+      }
+    },
+    "businesses": {
+      "business_id": {
+        "type": "INTEGER",
+        "nullable": false,
+        "total_rows": 30,
+        "null_count": 0,
+        "distinct_count": 30,
+        "null_percentage": 0.0
+      },
+      "owner_id": {
+        "type": "INTEGER",
+        "nullable": false,
+        "total_rows": 30,
+        "null_count": 0,
+        "distinct_count": 15,
+        "null_percentage": 0.0
+      },
+      "business_name": {
+        "type": "VARCHAR(150)",
+        "nullable": false,
+        "total_rows": 30,
+        "null_count": 0,
+        "distinct_count": 30,
+        "null_percentage": 0.0
+      },
+      "business_type": {
+        "type": "VARCHAR(100)",
+        "nullable": true,
+        "total_rows": 30,
+        "null_count": 0,
+        "distinct_count": 5,
+        "null_percentage": 0.0
+      },
+      "email": {
+        "type": "VARCHAR(150)",
+        "nullable": true,
+        "total_rows": 30,
+        "null_count": 0,
+        "distinct_count": 30,
+        "null_percentage": 0.0
+      },
+      "phone": {
+        "type": "VARCHAR(20)",
+        "nullable": true,
+        "total_rows": 30,
+        "null_count": 0,
+        "distinct_count": 30,
+        "null_percentage": 0.0
+      },
+      "status": {
+        "type": "VARCHAR(30)",
+        "nullable": true,
+        "total_rows": 30,
+        "null_count": 0,
+        "distinct_count": 2,
+        "null_percentage": 0.0
+      }
+    },
+    "customers": {
+      "customer_id": {
+        "type": "INTEGER",
+        "nullable": false,
+        "total_rows": 300,
+        "null_count": 0,
+        "distinct_count": 300,
+        "null_percentage": 0.0
+      },
+      "first_name": {
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "total_rows": 300,
+        "null_count": 0,
+        "distinct_count": 30,
+        "null_percentage": 0.0
+      },
+      "last_name": {
+        "type": "VARCHAR(100)",
+        "nullable": true,
+        "total_rows": 300,
+        "null_count": 0,
+        "distinct_count": 20,
+        "null_percentage": 0.0
+      },
+      "email": {
+        "type": "VARCHAR(150)",
+        "nullable": false,
+        "total_rows": 300,
+        "null_count": 0,
+        "distinct_count": 300,
+        "null_percentage": 0.0
+      },
+      "phone": {
+        "type": "VARCHAR(20)",
+        "nullable": true,
+        "total_rows": 300,
+        "null_count": 0,
+        "distinct_count": 300,
+        "null_percentage": 0.0
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "nullable": true,
+        "total_rows": 300,
+        "null_count": 0,
+        "distinct_count": 255,
+        "null_percentage": 0.0
+      }
+    },
+    "employees": {
+      "employee_id": {
+        "type": "INTEGER",
+        "nullable": false,
+        "total_rows": 122,
+        "null_count": 0,
+        "distinct_count": 122,
+        "null_percentage": 0.0
+      },
+      "business_id": {
+        "type": "INTEGER",
+        "nullable": false,
+        "total_rows": 122,
+        "null_count": 0,
+        "distinct_count": 30,
+        "null_percentage": 0.0
+      },
+      "employee_name": {
+        "type": "VARCHAR(150)",
+        "nullable": false,
+        "total_rows": 122,
+        "null_count": 0,
+        "distinct_count": 108,
+        "null_percentage": 0.0
+      },
+      "email": {
+        "type": "VARCHAR(150)",
+        "nullable": true,
+        "total_rows": 122,
+        "null_count": 0,
+        "distinct_count": 122,
+        "null_percentage": 0.0
+      },
+      "phone": {
+        "type": "VARCHAR(20)",
+        "nullable": true,
+        "total_rows": 122,
+        "null_count": 0,
+        "distinct_count": 122,
+        "null_percentage": 0.0
+      },
+      "designation": {
+        "type": "VARCHAR(100)",
+        "nullable": true,
+        "total_rows": 122,
+        "null_count": 0,
+        "distinct_count": 6,
+        "null_percentage": 0.0
+      }
+    },
+    "locations": {
+      "location_id": {
+        "type": "INTEGER",
+        "nullable": false,
+        "total_rows": 40,
+        "null_count": 0,
+        "distinct_count": 40,
+        "null_percentage": 0.0
+      },
+      "business_id": {
+        "type": "INTEGER",
+        "nullable": false,
+        "total_rows": 40,
+        "null_count": 0,
+        "distinct_count": 30,
+        "null_percentage": 0.0
+      },
+      "city": {
+        "type": "VARCHAR(100)",
+        "nullable": true,
+        "total_rows": 40,
+        "null_count": 0,
+        "distinct_count": 10,
+        "null_percentage": 0.0
+      },
+      "state": {
+        "type": "VARCHAR(100)",
+        "nullable": true,
+        "total_rows": 40,
+        "null_count": 0,
+        "distinct_count": 5,
+        "null_percentage": 0.0
+      },
+      "address": {
+        "type": "TEXT",
+        "nullable": true,
+        "total_rows": 40,
+        "null_count": 0,
+        "distinct_count": 40,
+        "null_percentage": 0.0
+      },
+      "postal_code": {
+        "type": "VARCHAR(15)",
+        "nullable": true,
+        "total_rows": 40,
+        "null_count": 0,
+        "distinct_count": 40,
+        "null_percentage": 0.0
+      }
+    },
+    "payments": {
+      "payment_id": {
+        "type": "INTEGER",
+        "nullable": false,
+        "total_rows": 865,
+        "null_count": 0,
+        "distinct_count": 865,
+        "null_percentage": 0.0
+      },
+      "booking_id": {
+        "type": "INTEGER",
+        "nullable": false,
+        "total_rows": 865,
+        "null_count": 0,
+        "distinct_count": 865,
+        "null_percentage": 0.0
+      },
+      "amount": {
+        "type": "DECIMAL(10, 2)",
+        "nullable": false,
+        "total_rows": 865,
+        "null_count": 0,
+        "distinct_count": 67,
+        "null_percentage": 0.0
+      },
+      "payment_method": {
+        "type": "VARCHAR(50)",
+        "nullable": true,
+        "total_rows": 865,
+        "null_count": 0,
+        "distinct_count": 5,
+        "null_percentage": 0.0
+      },
+      "payment_status": {
+        "type": "VARCHAR(30)",
+        "nullable": true,
+        "total_rows": 865,
+        "null_count": 0,
+        "distinct_count": 4,
+        "null_percentage": 0.0
+      },
+      "transaction_date": {
+        "type": "TIMESTAMP",
+        "nullable": true,
+        "total_rows": 865,
+        "null_count": 0,
+        "distinct_count": 803,
+        "null_percentage": 0.0
+      }
+    },
+    "reviews": {
+      "review_id": {
+        "type": "INTEGER",
+        "nullable": false,
+        "total_rows": 400,
+        "null_count": 0,
+        "distinct_count": 400,
+        "null_percentage": 0.0
+      },
+      "customer_id": {
+        "type": "INTEGER",
+        "nullable": false,
+        "total_rows": 400,
+        "null_count": 0,
+        "distinct_count": 212,
+        "null_percentage": 0.0
+      },
+      "business_id": {
+        "type": "INTEGER",
+        "nullable": false,
+        "total_rows": 400,
+        "null_count": 0,
+        "distinct_count": 30,
+        "null_percentage": 0.0
+      },
+      "booking_id": {
+        "type": "INTEGER",
+        "nullable": false,
+        "total_rows": 400,
+        "null_count": 0,
+        "distinct_count": 400,
+        "null_percentage": 0.0
+      },
+      "rating": {
+        "type": "DECIMAL(2, 1)",
+        "nullable": true,
+        "total_rows": 400,
+        "null_count": 0,
+        "distinct_count": 6,
+        "null_percentage": 0.0
+      },
+      "review_text": {
+        "type": "TEXT",
+        "nullable": true,
+        "total_rows": 400,
+        "null_count": 0,
+        "distinct_count": 6,
+        "null_percentage": 0.0
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "nullable": true,
+        "total_rows": 400,
+        "null_count": 0,
+        "distinct_count": 227,
+        "null_percentage": 0.0
+      }
+    },
+    "services": {
+      "service_id": {
+        "type": "INTEGER",
+        "nullable": false,
+        "total_rows": 105,
+        "null_count": 0,
+        "distinct_count": 105,
+        "null_percentage": 0.0
+      },
+      "business_id": {
+        "type": "INTEGER",
+        "nullable": false,
+        "total_rows": 105,
+        "null_count": 0,
+        "distinct_count": 30,
+        "null_percentage": 0.0
+      },
+      "service_name": {
+        "type": "VARCHAR(150)",
+        "nullable": false,
+        "total_rows": 105,
+        "null_count": 0,
+        "distinct_count": 21,
+        "null_percentage": 0.0
+      },
+      "description": {
+        "type": "TEXT",
+        "nullable": true,
+        "total_rows": 105,
+        "null_count": 0,
+        "distinct_count": 105,
+        "null_percentage": 0.0
+      },
+      "price": {
+        "type": "DECIMAL(10, 2)",
+        "nullable": false,
+        "total_rows": 105,
+        "null_count": 0,
+        "distinct_count": 36,
+        "null_percentage": 0.0
+      },
+      "duration_minutes": {
+        "type": "INTEGER",
+        "nullable": false,
+        "total_rows": 105,
+        "null_count": 0,
+        "distinct_count": 9,
+        "null_percentage": 0.0
+      }
+    }
+  }
+}

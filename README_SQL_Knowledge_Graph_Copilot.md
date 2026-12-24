@@ -558,3 +558,61 @@ This is an educational and portfolio project using a development
 booking-management database. Query results depend on the supplied
 database contents and should not be interpreted as real-world business
 data.
+
+
+## Phase 1 — Database Intelligence & Metadata Catalog
+
+The Phase 1 metadata pipeline discovers the connected database dynamically.
+It does not require table names or foreign-key relationships to be entered
+manually.
+
+### Generated artifacts
+
+Run the metadata builder:
+
+```bash
+python -m metadata.metadata_builder
+```
+
+It creates or refreshes:
+
+- `outputs/database_metadata.json` — tables, columns, types, nullability,
+  primary keys, foreign keys, indexes, unique constraints and row counts.
+- `outputs/data_profile.json` — per-column null counts, null percentages
+  and distinct counts.
+- `outputs/database_schema.md` — a refreshed human-readable schema document.
+
+Then rebuild the NetworkX graph from the discovered metadata:
+
+```bash
+python -m knowledge_graph.graph_builder
+```
+
+This refreshes `outputs/schema_graph.json` using the discovered tables and
+foreign-key relationships instead of a manually maintained table list.
+
+### Database configuration
+
+Copy `.env.example` to `.env`, then set your own database and Gemini values.
+Do not commit `.env` or place credentials directly in Python source files.
+
+### Data profiling and privacy
+
+Sample values are disabled by default. This avoids copying potentially
+sensitive customer or business data into metadata artifacts. The profiler
+can optionally include a small number of distinct sample values when
+`PROFILE_INCLUDE_SAMPLE_VALUES=true` is explicitly configured. Review the
+database's privacy requirements before enabling this option.
+
+### Current scope and limitations
+
+- The metadata builder requires a reachable database and a user with
+  permission to read database metadata and table contents for row counts
+  and profiling.
+- Row counts and column profiles can take time on large tables.
+- Table grain is not automatically inferred as a business fact in this
+  phase. Primary keys and foreign-key structure are catalogued; semantic
+  grain descriptions should be confirmed with business knowledge.
+- The existing SQL generation, validation and execution pipeline remains
+  in place. The metadata pipeline refreshes the schema and graph artifacts
+  it already consumes.

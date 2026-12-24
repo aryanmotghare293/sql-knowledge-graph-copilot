@@ -1,0 +1,33 @@
+services:
+  # Python Application
+  app:
+    build: .
+    container_name: sql-copilot-app
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    environment:
+      - DB_HOST=host.docker.internal
+    volumes:
+      - .:/app
+    depends_on:
+      - neo4j  # Wait for Neo4j to start
+    restart: unless-stopped
+
+  # Neo4j Graph Database (NEW!)
+  neo4j:
+    image: neo4j:5.15
+    container_name: sql-copilot-neo4j
+    ports:
+      - "7474:7474"   # Browser UI
+      - "7687:7687"   # Bolt protocol (for Python)
+    environment:
+      - NEO4J_AUTH=neo4j/copilot123
+    volumes:
+      - neo4j_data:/data
+    restart: unless-stopped
+
+volumes:
+  neo4j_data:
+

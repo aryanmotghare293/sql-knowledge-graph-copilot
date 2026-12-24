@@ -1,0 +1,1076 @@
+{
+  "database": "booking_management_db",
+  "dialect": "mysql",
+  "generated_at": "2026-12-17T11:37:08.969128+00:00",
+  "tables": {
+    "availability": {
+      "name": "availability",
+      "columns": [
+        {
+          "name": "availability_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null,
+          "autoincrement": true,
+          "comment": null
+        },
+        {
+          "name": "employee_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "available_date",
+          "type": "DATE",
+          "nullable": false,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "start_time",
+          "type": "TIME",
+          "nullable": false,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "end_time",
+          "type": "TIME",
+          "nullable": false,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "is_available",
+          "type": "TINYINT",
+          "nullable": true,
+          "default": "'1'",
+          "autoincrement": false,
+          "comment": null
+        }
+      ],
+      "primary_key": [
+        "availability_id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "availability_ibfk_1",
+          "columns": [
+            "employee_id"
+          ],
+          "referred_table": "employees",
+          "referred_columns": [
+            "employee_id"
+          ],
+          "referred_schema": "booking_management_db"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "employee_id",
+          "column_names": [
+            "employee_id"
+          ],
+          "unique": false
+        }
+      ],
+      "unique_constraints": [],
+      "row_count": 497
+    },
+    "bookings": {
+      "name": "bookings",
+      "columns": [
+        {
+          "name": "booking_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null,
+          "autoincrement": true,
+          "comment": null
+        },
+        {
+          "name": "customer_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "business_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "employee_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "service_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "booking_date",
+          "type": "DATE",
+          "nullable": false,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "start_time",
+          "type": "TIME",
+          "nullable": false,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "end_time",
+          "type": "TIME",
+          "nullable": false,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "booking_status",
+          "type": "VARCHAR(30)",
+          "nullable": true,
+          "default": "'pending'",
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "autoincrement": null,
+          "comment": null
+        }
+      ],
+      "primary_key": [
+        "booking_id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "bookings_ibfk_1",
+          "columns": [
+            "customer_id"
+          ],
+          "referred_table": "customers",
+          "referred_columns": [
+            "customer_id"
+          ],
+          "referred_schema": "booking_management_db"
+        },
+        {
+          "name": "bookings_ibfk_2",
+          "columns": [
+            "business_id"
+          ],
+          "referred_table": "businesses",
+          "referred_columns": [
+            "business_id"
+          ],
+          "referred_schema": "booking_management_db"
+        },
+        {
+          "name": "bookings_ibfk_3",
+          "columns": [
+            "employee_id"
+          ],
+          "referred_table": "employees",
+          "referred_columns": [
+            "employee_id"
+          ],
+          "referred_schema": "booking_management_db"
+        },
+        {
+          "name": "bookings_ibfk_4",
+          "columns": [
+            "service_id"
+          ],
+          "referred_table": "services",
+          "referred_columns": [
+            "service_id"
+          ],
+          "referred_schema": "booking_management_db"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "business_id",
+          "column_names": [
+            "business_id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "customer_id",
+          "column_names": [
+            "customer_id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "employee_id",
+          "column_names": [
+            "employee_id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "service_id",
+          "column_names": [
+            "service_id"
+          ],
+          "unique": false
+        }
+      ],
+      "unique_constraints": [],
+      "row_count": 1000
+    },
+    "business_owners": {
+      "name": "business_owners",
+      "columns": [
+        {
+          "name": "owner_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null,
+          "autoincrement": true,
+          "comment": null
+        },
+        {
+          "name": "owner_name",
+          "type": "VARCHAR(150)",
+          "nullable": false,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(150)",
+          "nullable": false,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR(20)",
+          "nullable": true,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "autoincrement": null,
+          "comment": null
+        }
+      ],
+      "primary_key": [
+        "owner_id"
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "email",
+          "column_names": [
+            "email"
+          ],
+          "unique": true,
+          "type": "UNIQUE"
+        }
+      ],
+      "unique_constraints": [
+        {
+          "name": "email",
+          "column_names": [
+            "email"
+          ],
+          "duplicates_index": "email"
+        }
+      ],
+      "row_count": 20
+    },
+    "businesses": {
+      "name": "businesses",
+      "columns": [
+        {
+          "name": "business_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null,
+          "autoincrement": true,
+          "comment": null
+        },
+        {
+          "name": "owner_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "business_name",
+          "type": "VARCHAR(150)",
+          "nullable": false,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "business_type",
+          "type": "VARCHAR(100)",
+          "nullable": true,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(150)",
+          "nullable": true,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR(20)",
+          "nullable": true,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(30)",
+          "nullable": true,
+          "default": "'active'",
+          "autoincrement": null,
+          "comment": null
+        }
+      ],
+      "primary_key": [
+        "business_id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "businesses_ibfk_1",
+          "columns": [
+            "owner_id"
+          ],
+          "referred_table": "business_owners",
+          "referred_columns": [
+            "owner_id"
+          ],
+          "referred_schema": "booking_management_db"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "owner_id",
+          "column_names": [
+            "owner_id"
+          ],
+          "unique": false
+        }
+      ],
+      "unique_constraints": [],
+      "row_count": 30
+    },
+    "customers": {
+      "name": "customers",
+      "columns": [
+        {
+          "name": "customer_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null,
+          "autoincrement": true,
+          "comment": null
+        },
+        {
+          "name": "first_name",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "last_name",
+          "type": "VARCHAR(100)",
+          "nullable": true,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(150)",
+          "nullable": false,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR(20)",
+          "nullable": true,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "autoincrement": null,
+          "comment": null
+        }
+      ],
+      "primary_key": [
+        "customer_id"
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "email",
+          "column_names": [
+            "email"
+          ],
+          "unique": true,
+          "type": "UNIQUE"
+        }
+      ],
+      "unique_constraints": [
+        {
+          "name": "email",
+          "column_names": [
+            "email"
+          ],
+          "duplicates_index": "email"
+        }
+      ],
+      "row_count": 300
+    },
+    "employees": {
+      "name": "employees",
+      "columns": [
+        {
+          "name": "employee_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null,
+          "autoincrement": true,
+          "comment": null
+        },
+        {
+          "name": "business_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "employee_name",
+          "type": "VARCHAR(150)",
+          "nullable": false,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(150)",
+          "nullable": true,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR(20)",
+          "nullable": true,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "designation",
+          "type": "VARCHAR(100)",
+          "nullable": true,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        }
+      ],
+      "primary_key": [
+        "employee_id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "employees_ibfk_1",
+          "columns": [
+            "business_id"
+          ],
+          "referred_table": "businesses",
+          "referred_columns": [
+            "business_id"
+          ],
+          "referred_schema": "booking_management_db"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "business_id",
+          "column_names": [
+            "business_id"
+          ],
+          "unique": false
+        }
+      ],
+      "unique_constraints": [],
+      "row_count": 122
+    },
+    "locations": {
+      "name": "locations",
+      "columns": [
+        {
+          "name": "location_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null,
+          "autoincrement": true,
+          "comment": null
+        },
+        {
+          "name": "business_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "city",
+          "type": "VARCHAR(100)",
+          "nullable": true,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "state",
+          "type": "VARCHAR(100)",
+          "nullable": true,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "address",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "postal_code",
+          "type": "VARCHAR(15)",
+          "nullable": true,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        }
+      ],
+      "primary_key": [
+        "location_id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "locations_ibfk_1",
+          "columns": [
+            "business_id"
+          ],
+          "referred_table": "businesses",
+          "referred_columns": [
+            "business_id"
+          ],
+          "referred_schema": "booking_management_db"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "business_id",
+          "column_names": [
+            "business_id"
+          ],
+          "unique": false
+        }
+      ],
+      "unique_constraints": [],
+      "row_count": 40
+    },
+    "payments": {
+      "name": "payments",
+      "columns": [
+        {
+          "name": "payment_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null,
+          "autoincrement": true,
+          "comment": null
+        },
+        {
+          "name": "booking_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "amount",
+          "type": "DECIMAL(10, 2)",
+          "nullable": false,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "payment_method",
+          "type": "VARCHAR(50)",
+          "nullable": true,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "payment_status",
+          "type": "VARCHAR(30)",
+          "nullable": true,
+          "default": "'pending'",
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "transaction_date",
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "autoincrement": null,
+          "comment": null
+        }
+      ],
+      "primary_key": [
+        "payment_id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "payments_ibfk_1",
+          "columns": [
+            "booking_id"
+          ],
+          "referred_table": "bookings",
+          "referred_columns": [
+            "booking_id"
+          ],
+          "referred_schema": "booking_management_db"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "booking_id",
+          "column_names": [
+            "booking_id"
+          ],
+          "unique": false
+        }
+      ],
+      "unique_constraints": [],
+      "row_count": 865
+    },
+    "reviews": {
+      "name": "reviews",
+      "columns": [
+        {
+          "name": "review_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null,
+          "autoincrement": true,
+          "comment": null
+        },
+        {
+          "name": "customer_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "business_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "booking_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "rating",
+          "type": "DECIMAL(2, 1)",
+          "nullable": true,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "review_text",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "autoincrement": null,
+          "comment": null
+        }
+      ],
+      "primary_key": [
+        "review_id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "reviews_ibfk_1",
+          "columns": [
+            "customer_id"
+          ],
+          "referred_table": "customers",
+          "referred_columns": [
+            "customer_id"
+          ],
+          "referred_schema": "booking_management_db"
+        },
+        {
+          "name": "reviews_ibfk_2",
+          "columns": [
+            "business_id"
+          ],
+          "referred_table": "businesses",
+          "referred_columns": [
+            "business_id"
+          ],
+          "referred_schema": "booking_management_db"
+        },
+        {
+          "name": "reviews_ibfk_3",
+          "columns": [
+            "booking_id"
+          ],
+          "referred_table": "bookings",
+          "referred_columns": [
+            "booking_id"
+          ],
+          "referred_schema": "booking_management_db"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "booking_id",
+          "column_names": [
+            "booking_id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "business_id",
+          "column_names": [
+            "business_id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "customer_id",
+          "column_names": [
+            "customer_id"
+          ],
+          "unique": false
+        }
+      ],
+      "unique_constraints": [],
+      "row_count": 400
+    },
+    "services": {
+      "name": "services",
+      "columns": [
+        {
+          "name": "service_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null,
+          "autoincrement": true,
+          "comment": null
+        },
+        {
+          "name": "business_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "service_name",
+          "type": "VARCHAR(150)",
+          "nullable": false,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "price",
+          "type": "DECIMAL(10, 2)",
+          "nullable": false,
+          "default": null,
+          "autoincrement": null,
+          "comment": null
+        },
+        {
+          "name": "duration_minutes",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        }
+      ],
+      "primary_key": [
+        "service_id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "services_ibfk_1",
+          "columns": [
+            "business_id"
+          ],
+          "referred_table": "businesses",
+          "referred_columns": [
+            "business_id"
+          ],
+          "referred_schema": "booking_management_db"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "business_id",
+          "column_names": [
+            "business_id"
+          ],
+          "unique": false
+        }
+      ],
+      "unique_constraints": [],
+      "row_count": 105
+    }
+  },
+  "relationships": [
+    {
+      "from_table": "availability",
+      "from_columns": [
+        "employee_id"
+      ],
+      "to_table": "employees",
+      "to_columns": [
+        "employee_id"
+      ],
+      "constraint_name": "availability_ibfk_1"
+    },
+    {
+      "from_table": "bookings",
+      "from_columns": [
+        "customer_id"
+      ],
+      "to_table": "customers",
+      "to_columns": [
+        "customer_id"
+      ],
+      "constraint_name": "bookings_ibfk_1"
+    },
+    {
+      "from_table": "bookings",
+      "from_columns": [
+        "business_id"
+      ],
+      "to_table": "businesses",
+      "to_columns": [
+        "business_id"
+      ],
+      "constraint_name": "bookings_ibfk_2"
+    },
+    {
+      "from_table": "bookings",
+      "from_columns": [
+        "employee_id"
+      ],
+      "to_table": "employees",
+      "to_columns": [
+        "employee_id"
+      ],
+      "constraint_name": "bookings_ibfk_3"
+    },
+    {
+      "from_table": "bookings",
+      "from_columns": [
+        "service_id"
+      ],
+      "to_table": "services",
+      "to_columns": [
+        "service_id"
+      ],
+      "constraint_name": "bookings_ibfk_4"
+    },
+    {
+      "from_table": "businesses",
+      "from_columns": [
+        "owner_id"
+      ],
+      "to_table": "business_owners",
+      "to_columns": [
+        "owner_id"
+      ],
+      "constraint_name": "businesses_ibfk_1"
+    },
+    {
+      "from_table": "employees",
+      "from_columns": [
+        "business_id"
+      ],
+      "to_table": "businesses",
+      "to_columns": [
+        "business_id"
+      ],
+      "constraint_name": "employees_ibfk_1"
+    },
+    {
+      "from_table": "locations",
+      "from_columns": [
+        "business_id"
+      ],
+      "to_table": "businesses",
+      "to_columns": [
+        "business_id"
+      ],
+      "constraint_name": "locations_ibfk_1"
+    },
+    {
+      "from_table": "payments",
+      "from_columns": [
+        "booking_id"
+      ],
+      "to_table": "bookings",
+      "to_columns": [
+        "booking_id"
+      ],
+      "constraint_name": "payments_ibfk_1"
+    },
+    {
+      "from_table": "reviews",
+      "from_columns": [
+        "customer_id"
+      ],
+      "to_table": "customers",
+      "to_columns": [
+        "customer_id"
+      ],
+      "constraint_name": "reviews_ibfk_1"
+    },
+    {
+      "from_table": "reviews",
+      "from_columns": [
+        "business_id"
+      ],
+      "to_table": "businesses",
+      "to_columns": [
+        "business_id"
+      ],
+      "constraint_name": "reviews_ibfk_2"
+    },
+    {
+      "from_table": "reviews",
+      "from_columns": [
+        "booking_id"
+      ],
+      "to_table": "bookings",
+      "to_columns": [
+        "booking_id"
+      ],
+      "constraint_name": "reviews_ibfk_3"
+    },
+    {
+      "from_table": "services",
+      "from_columns": [
+        "business_id"
+      ],
+      "to_table": "businesses",
+      "to_columns": [
+        "business_id"
+      ],
+      "constraint_name": "services_ibfk_1"
+    }
+  ]
+}

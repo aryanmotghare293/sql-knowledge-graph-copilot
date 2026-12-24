@@ -1,11 +1,10 @@
-Install with: python -m pip install -r requirements.txt
-
-google-genai
-python-dotenv
-SQLAlchemy
 mysql-connector-python
+google-genai
 networkx
-matplotlib
 sqlglot
-pandas
+pandas>=2.2.0
+numpy>=2.0.0
+python-dotenv
 streamlit
+neo4j
+sqlalchemy

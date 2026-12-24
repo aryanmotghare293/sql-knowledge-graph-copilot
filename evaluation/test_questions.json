@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "difficulty": "easy",
+    "question": "How many total customers are registered in the database?",
+    "expected_sql": "SELECT COUNT(customer_id) FROM customers;"
+  },
+  {
+    "id": 2,
+    "difficulty": "easy",
+    "question": "What are the names of all businesses located in the city of Indore?",
+    "expected_sql": "SELECT b.business_name FROM businesses b JOIN locations l ON b.business_id = l.business_id WHERE l.city = 'Indore';"
+  },
+  {
+    "id": 3,
+    "difficulty": "medium",
+    "question": "Which business owner has generated the highest total revenue from paid payments?",
+    "expected_sql": "SELECT bo.owner_name, SUM(p.amount) AS total_revenue FROM business_owners bo JOIN businesses b ON bo.owner_id = b.owner_id JOIN bookings bk ON b.business_id = bk.business_id JOIN payments p ON bk.booking_id = p.booking_id WHERE p.payment_status = 'paid' GROUP BY bo.owner_name ORDER BY total_revenue DESC LIMIT 1;"
+  },
+  {
+    "id": 4,
+    "difficulty": "medium",
+    "question": "How many completed bookings did the business 'Style Nail Bar' have?",
+    "expected_sql": "SELECT COUNT(bk.booking_id) FROM businesses b JOIN bookings bk ON b.business_id = bk.business_id WHERE b.business_name = 'Style Nail Bar' AND bk.booking_status = 'completed';"
+  },
+  {
+    "id": 5,
+    "difficulty": "hard",
+    "question": "What is the average revenue per completed booking for each business owner?",
+    "expected_sql": "SELECT bo.owner_name, SUM(paid_revenue.total_paid) / COUNT(DISTINCT bk.booking_id) AS avg_revenue_per_booking FROM business_owners bo JOIN businesses b ON bo.owner_id = b.owner_id JOIN bookings bk ON b.business_id = bk.business_id LEFT JOIN (SELECT booking_id, SUM(amount) AS total_paid FROM payments WHERE payment_status = 'paid' GROUP BY booking_id) paid_revenue ON bk.booking_id = paid_revenue.booking_id WHERE bk.booking_status = 'completed' GROUP BY bo.owner_name;"
+  },
+  {
+    "id": 6,
+    "difficulty": "medium",
+    "question": "List the top 3 services by the total number of bookings they have received.",
+    "expected_sql": "SELECT s.service_name, COUNT(bk.booking_id) AS booking_count FROM services s JOIN bookings bk ON s.service_id = bk.service_id GROUP BY s.service_name ORDER BY booking_count DESC LIMIT 3;"
+  },
+  {
+    "id": 7,
+    "difficulty": "hard",
+    "question": "Which employee has handled the highest number of completed bookings, and what is their average review rating?",
+    "expected_sql": "SELECT e.employee_name, COUNT(bk.booking_id) AS completed_bookings, AVG(r.rating) AS avg_rating FROM employees e JOIN bookings bk ON e.employee_id = bk.employee_id LEFT JOIN reviews r ON bk.booking_id = r.booking_id WHERE bk.booking_status = 'completed' GROUP BY e.employee_name ORDER BY completed_bookings DESC LIMIT 1;"
+  },
+  {
+    "id": 8,
+    "difficulty": "medium",
+    "question": "Find the total number of distinct businesses that have at least one employee.",
+    "expected_sql": "SELECT COUNT(DISTINCT business_id) FROM employees;"
+  },
+  {
+    "id": 9,
+    "difficulty": "hard",
+    "question": "Find the customers who have booked services in more than one distinct business.",
+    "expected_sql": "SELECT c.first_name, c.last_name FROM customers c JOIN bookings bk ON c.customer_id = bk.customer_id GROUP BY c.customer_id, c.first_name, c.last_name HAVING COUNT(DISTINCT bk.business_id) > 1;"
+  },
+  {
+    "id": 10,
+    "difficulty": "easy",
+    "question": "What is the total amount of all payments regardless of status?",
+    "expected_sql": "SELECT SUM(amount) FROM payments;"
+  }
+]
