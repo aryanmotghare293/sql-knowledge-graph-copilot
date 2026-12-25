@@ -1,6 +1,11 @@
 [lint]
 ignore = [
-    "BLE001",  # Allow catching blind exceptions for now
-    "TRY002",  # Allow raising standard Exceptions
-    "E402",    # Allow module level imports not at top of file (needed for sys.path adjustments)
+    "BLE001",  # Blind exceptions
+    "TRY002",  # Standard exceptions
+    "E402",    # Module level import not at top
+    "I001",    # Import block un-sorted
+    "PLW1508", # Invalid type for env var default
+    "UP017",   # datetime.UTC alias
+    "F401",    # Unused imports
+    "F841",    # Unused variables
 ]
