@@ -3,9 +3,8 @@ from __future__ import annotations
 
 import json
 import os
-from pathlib import Path
 
-from sqlalchemy import inspect, text
+from sqlalchemy import  text
 from dotenv import load_dotenv
 
 from metadata.schema_inspector import BASE_DIR, OUTPUT_DIR, create_database_engine
@@ -17,7 +16,7 @@ def profile_database(engine, catalog: dict, include_sample_values: bool = False,
     Profile null counts and distinct counts. Sample values are disabled by
     default because business databases may contain personal information.
     """
-    inspector = inspect(engine)
+    # inspector = inspect(engine)
     schema_name = catalog.get("database")
     preparer = engine.dialect.identifier_preparer
     result = {

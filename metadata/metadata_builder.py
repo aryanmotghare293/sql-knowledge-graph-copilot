@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 from metadata.schema_inspector import (
     OUTPUT_DIR, create_database_engine, inspect_database, write_schema_markdown

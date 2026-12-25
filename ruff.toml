@@ -1,0 +1,6 @@
+[lint]
+ignore = [
+    "BLE001",  # Allow catching blind exceptions for now
+    "TRY002",  # Allow raising standard Exceptions
+    "E402",    # Allow module level imports not at top of file (needed for sys.path adjustments)
+]

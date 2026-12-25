@@ -254,7 +254,6 @@
 # # Alias to satisfy imports across the project
 # build_copilot_context = format_copilot_context
 
-import os
 from pathlib import Path
 from knowledge_graph.neo4j_retriever import get_business_context_from_neo4j
 
